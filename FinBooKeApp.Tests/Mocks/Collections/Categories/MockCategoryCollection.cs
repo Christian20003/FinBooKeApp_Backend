@@ -34,6 +34,14 @@ public static class MockCategoryCollection
                 }
             );
 
+        mock.Setup(obj => obj.SelectAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+                (Guid userId, CancellationToken cancellationToken) =>
+                {
+                    return [.. collection.Categories.Where(item => item.UserId == userId)];
+                }
+            );
+
         mock.Setup(obj =>
                 obj.SelectParentAsync(
                     It.IsAny<Guid>(),

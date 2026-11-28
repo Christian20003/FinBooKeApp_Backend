@@ -82,4 +82,9 @@ public class InMemoryCollection
     {
         return CategoryLimits.First(item => item.CategoryId == categoryId);
     }
+
+    public Category GetCategory(Guid categoryId)
+    {
+        return Categories.First(item => item.Id == categoryId);
+    }
 }

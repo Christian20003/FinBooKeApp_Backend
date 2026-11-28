@@ -403,4 +403,99 @@ public class CategoryServiceUnitTest
         Assert.Equal(param.LimitStartDate, result.Value!.CreatedLimit!.Start);
         Assert.Equal(param.LimitTimePeriod, result.Value!.CreatedLimit!.Period);
     }
+
+    [Fact]
+    public async Task GetCategoryAsync_WhenUserHasNotAnyCategory_ReturnError()
+    {
+        var userId = Guid.NewGuid();
+        var category = _database.GetParentCategory();
+
+        var result = await _service.GetCategoryAsync(category.Id, userId, new CancellationToken());
+
+        Assert.False(result.HasValue());
+        Assert.Equal(CategoryServiceResultCode.CATEGORY_DOES_NOT_EXIST, result.ErrorCode);
+    }
+
+    [Fact]
+    public async Task GetCategoryAsync_WhenCategoryDoesNotExist_ReturnError()
+    {
+        var userId = _database.UserId;
+        var categoryId = Guid.NewGuid();
+
+        var result = await _service.GetCategoryAsync(categoryId, userId, new CancellationToken());
+
+        Assert.False(result.HasValue());
+        Assert.Equal(CategoryServiceResultCode.CATEGORY_DOES_NOT_EXIST, result.ErrorCode);
+    }
+
+    [Fact]
+    public async Task GetCategoryAsync_WhenCategoryExists_ReturnCategory()
+    {
+        var userId = _database.UserId;
+        var category = _database.GetChildCategory();
+
+        var result = await _service.GetCategoryAsync(category.Id, userId, new CancellationToken());
+
+        Assert.True(result.HasValue());
+        Assert.Equal(category, result.Value!.Category);
+    }
+
+    [Fact]
+    public async Task GetCategoryAsync_WhenCategoryExists_ReturnCategoryLimits()
+    {
+        var userId = _database.UserId;
+        var category = _database.GetChildCategory();
+        var limit = _database.GetLimit(category.Id);
+
+        var result = await _service.GetCategoryAsync(category.Id, userId, new CancellationToken());
+
+        Assert.True(result.HasValue());
+        Assert.Single(result.Value!.CategoryLimit);
+        var returnedLimit = result.Value!.CategoryLimit.First();
+        Assert.Equal(limit, returnedLimit);
+    }
+
+    [Fact]
+    public async Task GetCategoriesAsync_WhenUserHasNotAnyCategory_ReturnEmptyLists()
+    {
+        var userId = Guid.NewGuid();
+
+        var result = await _service.GetCategoriesAsync(userId, new CancellationToken());
+
+        Assert.True(result.HasValue());
+        Assert.Empty(result.Value!.Categories);
+        Assert.Empty(result.Value!.CategoryLimits);
+    }
+
+    [Fact]
+    public async Task GetCategoriesAsync_WhenUserHasCategories_ReturnAllCategories()
+    {
+        var userId = _database.UserId;
+
+        var result = await _service.GetCategoriesAsync(userId, new CancellationToken());
+
+        Assert.True(result.HasValue());
+        Assert.Equal(_database.Categories.Count, result.Value!.Categories.Count);
+
+        foreach (var category in result.Value!.Categories)
+        {
+            Assert.Contains(category, _database.Categories);
+        }
+    }
+
+    [Fact]
+    public async Task GetCategoriesAsync_WhenUserHasCategories_ReturnCategoryLimits()
+    {
+        var userId = _database.UserId;
+
+        var result = await _service.GetCategoriesAsync(userId, new CancellationToken());
+
+        Assert.True(result.HasValue());
+        Assert.Equal(_database.CategoryLimits.Count, result.Value!.CategoryLimits.Count);
+
+        foreach (var limit in result.Value!.CategoryLimits)
+        {
+            Assert.Contains(limit, _database.CategoryLimits);
+        }
+    }
 }

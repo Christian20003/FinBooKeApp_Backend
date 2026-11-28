@@ -38,6 +38,26 @@ public static class MockCategoryLimitCollection
                 }
             );
 
+        mock.Setup(obj => obj.SelectByCategoryId(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(
+                (Guid id, CancellationToken cancellationToken) =>
+                {
+                    return [.. collection.CategoryLimits.Where(item => item.CategoryId == id)];
+                }
+            );
+        mock.Setup(obj =>
+                obj.SelectByCategoryId(It.IsAny<List<Guid>>(), It.IsAny<CancellationToken>())
+            )
+            .ReturnsAsync(
+                (List<Guid> ids, CancellationToken cancellationToken) =>
+                {
+                    return
+                    [
+                        .. collection.CategoryLimits.Where(item => ids.Contains(item.CategoryId)),
+                    ];
+                }
+            );
+
         return mock;
     }
 }
