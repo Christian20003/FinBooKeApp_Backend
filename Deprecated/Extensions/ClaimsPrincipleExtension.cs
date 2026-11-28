@@ -27,8 +27,7 @@ public static class ClaimsPrincipleExtension
         var identity =
             principal.Identity as ClaimsIdentity
             ?? throw new AuthorizationException("ClaimsIdentity is null");
-        var claim =
-            identity.FindFirst(ClaimTypes.NameIdentifier)
+        var claim = identity.FindFirst(ClaimTypes.NameIdentifier)
             ?? throw new AuthorizationException("Claim is null");
         try
         {

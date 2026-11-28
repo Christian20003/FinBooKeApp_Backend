@@ -1,5 +1,4 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>FinBooKeApp.Core</RootNamespace>
@@ -14,7 +13,7 @@
       <StronglyTypedFileName>Resources/EmailText.cs</StronglyTypedFileName>
       <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
       <StronglyTypedNamespace>FinBooKeApp.Core</StronglyTypedNamespace>
-      <StronglyTypedClassName>EmailText</StronglyTypedClassName> 
+      <StronglyTypedClassName>EmailText</StronglyTypedClassName>
     </EmbeddedResource>
   </ItemGroup>
 
@@ -26,5 +25,4 @@
   <ItemGroup>
     <ProjectReference Include="..\FinBooKeApp.Data\FinBooKeApp.Data.csproj" />
   </ItemGroup>
-
 </Project>

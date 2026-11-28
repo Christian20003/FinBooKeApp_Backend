@@ -17,25 +17,23 @@ public class ClaimProvider : IClaimProvider
 
     public string GetEmail(ClaimsPrincipal claims)
     {
-        var emailClaim =
-            claims.Claims.FirstOrDefault(claim => claim.Type == ClaimTypes.Email)
+        var emailClaim = claims.Claims.FirstOrDefault(claim => claim.Type == ClaimTypes.Email)
             ?? throw new ClaimException("Email claim not found");
         return emailClaim.Value;
     }
 
     public DateTime GetExpires(ClaimsPrincipal claims)
     {
-        var expireClaim =
-            claims.Claims.FirstOrDefault(claim => claim.Type == "exp")
+        var expireClaim = claims.Claims.FirstOrDefault(claim => claim.Type == "exp")
             ?? throw new ClaimException("Expires claim not found");
         return DateTimeOffset.FromUnixTimeSeconds(long.Parse(expireClaim.Value)).UtcDateTime;
     }
 
     public string GetUserId(ClaimsPrincipal claims)
     {
-        var userIdClaim =
-            claims.Claims.FirstOrDefault(claim => claim.Type == ClaimTypes.NameIdentifier)
-            ?? throw new ClaimException("User id claim not found");
+        var userIdClaim = claims.Claims.FirstOrDefault(claim =>
+            claim.Type == ClaimTypes.NameIdentifier
+        ) ?? throw new ClaimException("User id claim not found");
         return userIdClaim.Value;
     }
 }

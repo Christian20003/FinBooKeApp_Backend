@@ -1,5 +1,5 @@
 #!/bin/sh
 . "$(dirname "$0")/_/husky.sh"
 
-husky run --name lint
-husky run --name test
+dotnet husky run --name lint
+dotnet husky run --name test

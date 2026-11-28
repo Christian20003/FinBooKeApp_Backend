@@ -10,16 +10,16 @@ public partial class PaymentMethodServiceUnitTests
     {
         var pm = _database.First();
 
-        await Assert.ThrowsAsync<AuthorizationException>(
-            () => _paymentMethodService.GetPaymentMethodById(pm.Id, _paymentMethod.UserId)
+        await Assert.ThrowsAsync<AuthorizationException>(() =>
+            _paymentMethodService.GetPaymentMethodById(pm.Id, _paymentMethod.UserId)
         );
     }
 
     [Fact]
     public async Task Should_FailGettingPaymentMethodById_WhenMethodDoesNotExist()
     {
-        await Assert.ThrowsAsync<EntityNotFoundException>(
-            () => _paymentMethodService.GetPaymentMethodById(Guid.NewGuid(), _paymentMethod.UserId)
+        await Assert.ThrowsAsync<EntityNotFoundException>(() =>
+            _paymentMethodService.GetPaymentMethodById(Guid.NewGuid(), _paymentMethod.UserId)
         );
     }
 

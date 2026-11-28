@@ -8,24 +8,24 @@ public partial class CategoryServiceUnitTests
     [Fact]
     public async Task Should_FailRemovingCategory_WhenCategoryIdIsEmpty()
     {
-        await Assert.ThrowsAsync<ArgumentException>(
-            () => _service.DeleteCategory(Guid.Empty, Guid.NewGuid())
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            _service.DeleteCategory(Guid.Empty, Guid.NewGuid())
         );
     }
 
     [Fact]
     public async Task Should_FailRemovingCategory_WhenUserIdIsEmpty()
     {
-        await Assert.ThrowsAsync<ArgumentException>(
-            () => _service.DeleteCategory(Guid.NewGuid(), Guid.Empty)
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            _service.DeleteCategory(Guid.NewGuid(), Guid.Empty)
         );
     }
 
     [Fact]
     public async Task Should_FailRemovingCategory_WhenCategoryDoesNotExist()
     {
-        await Assert.ThrowsAsync<EntityNotFoundException>(
-            () => _service.DeleteCategory(_category.Id, _category.UserId)
+        await Assert.ThrowsAsync<EntityNotFoundException>(() =>
+            _service.DeleteCategory(_category.Id, _category.UserId)
         );
     }
 
@@ -34,8 +34,8 @@ public partial class CategoryServiceUnitTests
     {
         _database.Add(_category);
 
-        await Assert.ThrowsAsync<AuthorizationException>(
-            () => _service.DeleteCategory(_category.Id, Guid.NewGuid())
+        await Assert.ThrowsAsync<AuthorizationException>(() =>
+            _service.DeleteCategory(_category.Id, Guid.NewGuid())
         );
     }
 
@@ -45,8 +45,8 @@ public partial class CategoryServiceUnitTests
         _database.First().Children = [.. _database.First().Children, _category.Id];
         _database.Add(_category);
 
-        await Assert.ThrowsAsync<AuthorizationException>(
-            () => _service.DeleteCategory(_category.Id, _category.UserId)
+        await Assert.ThrowsAsync<AuthorizationException>(() =>
+            _service.DeleteCategory(_category.Id, _category.UserId)
         );
     }
 

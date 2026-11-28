@@ -10,8 +10,8 @@ public partial class PaymentMethodServiceUnitTests
     {
         var pm = _database.First();
 
-        await Assert.ThrowsAsync<EntityNotFoundException>(
-            () => _paymentMethodService.RemovePaymentMethod(_paymentMethod.Id, pm.UserId)
+        await Assert.ThrowsAsync<EntityNotFoundException>(() =>
+            _paymentMethodService.RemovePaymentMethod(_paymentMethod.Id, pm.UserId)
         );
     }
 
@@ -20,8 +20,8 @@ public partial class PaymentMethodServiceUnitTests
     {
         var pm = _database.First();
 
-        await Assert.ThrowsAsync<AuthorizationException>(
-            () => _paymentMethodService.RemovePaymentMethod(pm.Id, Guid.NewGuid())
+        await Assert.ThrowsAsync<AuthorizationException>(() =>
+            _paymentMethodService.RemovePaymentMethod(pm.Id, Guid.NewGuid())
         );
     }
 

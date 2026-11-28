@@ -37,32 +37,32 @@ public partial class CategoryServiceUnitTests
     [Fact]
     public async Task Should_FailReadingCategory_WhenCategoryIdIsEmpty()
     {
-        await Assert.ThrowsAsync<ArgumentException>(
-            () => _service.GetCategory(Guid.Empty, Guid.NewGuid())
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            _service.GetCategory(Guid.Empty, Guid.NewGuid())
         );
     }
 
     [Fact]
     public async Task Should_FailReadingCategory_WhenUserIdIsEmpty()
     {
-        await Assert.ThrowsAsync<ArgumentException>(
-            () => _service.GetCategory(Guid.NewGuid(), Guid.Empty)
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            _service.GetCategory(Guid.NewGuid(), Guid.Empty)
         );
     }
 
     [Fact]
     public async Task Should_FailReadingCategory_WhenCategoryDoesNotExist()
     {
-        await Assert.ThrowsAsync<EntityNotFoundException>(
-            () => _service.GetCategory(Guid.NewGuid(), Guid.NewGuid())
+        await Assert.ThrowsAsync<EntityNotFoundException>(() =>
+            _service.GetCategory(Guid.NewGuid(), Guid.NewGuid())
         );
     }
 
     [Fact]
     public async Task Should_FailReadingCategory_WhenCategoryIsNotOwned()
     {
-        await Assert.ThrowsAsync<AuthorizationException>(
-            () => _service.GetCategory(_database.First().Id, Guid.NewGuid())
+        await Assert.ThrowsAsync<AuthorizationException>(() =>
+            _service.GetCategory(_database.First().Id, Guid.NewGuid())
         );
     }
 

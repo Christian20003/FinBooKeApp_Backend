@@ -902,8 +902,8 @@ public class AuthenticationServiceUnitTest
             .Setup(obj => obj.VerifyToken(It.IsAny<VerifyTokenPayload>()))
             .Throws(new SecurityTokenMalformedException());
 
-        await Assert.ThrowsAsync<SecurityTokenMalformedException>(
-            () => _service.RefreshAccessTokenAsync(account.Email!, "")
+        await Assert.ThrowsAsync<SecurityTokenMalformedException>(() =>
+            _service.RefreshAccessTokenAsync(account.Email!, "")
         );
     }
 
@@ -916,8 +916,8 @@ public class AuthenticationServiceUnitTest
             .Setup(obj => obj.VerifyToken(It.IsAny<VerifyTokenPayload>()))
             .Throws(new SecurityTokenException());
 
-        await Assert.ThrowsAsync<SecurityTokenException>(
-            () => _service.RefreshAccessTokenAsync(account.Email!, "")
+        await Assert.ThrowsAsync<SecurityTokenException>(() =>
+            _service.RefreshAccessTokenAsync(account.Email!, "")
         );
     }
 

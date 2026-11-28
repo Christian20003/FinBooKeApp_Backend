@@ -21,9 +21,8 @@ public class CategoryRequestDTOUnitTest
         );
 
         Assert.False(isValid);
-        Assert.Contains(
-            results,
-            item => item.MemberNames.Contains(nameof(CategoryRequestDTO.Name))
+        Assert.Contains(results, item =>
+            item.MemberNames.Contains(nameof(CategoryRequestDTO.Name))
         );
     }
 
@@ -42,9 +41,8 @@ public class CategoryRequestDTOUnitTest
         );
 
         Assert.False(isValid);
-        Assert.Contains(
-            results,
-            item => item.MemberNames.Contains(nameof(CategoryRequestDTO.Color))
+        Assert.Contains(results, item =>
+            item.MemberNames.Contains(nameof(CategoryRequestDTO.Color))
         );
     }
 
@@ -63,9 +61,8 @@ public class CategoryRequestDTOUnitTest
         );
 
         Assert.False(isValid);
-        Assert.Contains(
-            results,
-            item => item.MemberNames.Contains(nameof(CategoryRequestDTO.Color))
+        Assert.Contains(results, item =>
+            item.MemberNames.Contains(nameof(CategoryRequestDTO.Color))
         );
     }
 
@@ -89,9 +86,8 @@ public class CategoryRequestDTOUnitTest
         );
 
         Assert.False(isValid);
-        Assert.Contains(
-            results,
-            item => item.MemberNames.Contains(nameof(CategoryRequestDTO.Children))
+        Assert.Contains(results, item =>
+            item.MemberNames.Contains(nameof(CategoryRequestDTO.Children))
         );
     }
 
@@ -117,9 +113,8 @@ public class CategoryRequestDTOUnitTest
         );
 
         Assert.False(isValid);
-        Assert.Contains(
-            results,
-            item => item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitAmount))
+        Assert.Contains(results, item =>
+            item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitAmount))
         );
     }
 
@@ -143,13 +138,11 @@ public class CategoryRequestDTOUnitTest
         );
 
         Assert.False(isValid);
-        Assert.Contains(
-            results,
-            item => item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitStart))
+        Assert.Contains(results, item =>
+            item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitStart))
         );
-        Assert.Contains(
-            results,
-            item => item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitMonthlyPeriod))
+        Assert.Contains(results, item =>
+            item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitMonthlyPeriod))
         );
     }
 
@@ -173,13 +166,11 @@ public class CategoryRequestDTOUnitTest
         );
 
         Assert.False(isValid);
-        Assert.Contains(
-            results,
-            item => item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitAmount))
+        Assert.Contains(results, item =>
+            item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitAmount))
         );
-        Assert.Contains(
-            results,
-            item => item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitStart))
+        Assert.Contains(results, item =>
+            item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitStart))
         );
     }
 
@@ -203,13 +194,11 @@ public class CategoryRequestDTOUnitTest
         );
 
         Assert.False(isValid);
-        Assert.Contains(
-            results,
-            item => item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitAmount))
+        Assert.Contains(results, item =>
+            item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitAmount))
         );
-        Assert.Contains(
-            results,
-            item => item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitMonthlyPeriod))
+        Assert.Contains(results, item =>
+            item.MemberNames.Contains(nameof(CategoryRequestDTO.LimitMonthlyPeriod))
         );
     }
 }

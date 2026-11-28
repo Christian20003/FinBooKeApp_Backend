@@ -7,24 +7,24 @@ public partial class UploadServiceUnitTests
     [Fact(Skip = "This test is disabled")]
     public void Should_FailDeletingFile_WhenUserIdIsEmpty()
     {
-        Assert.Throws<ArgumentException>(
-            () => _service.DeleteFile(Guid.Empty, UploadType.IMAGE, "file.pdf")
+        Assert.Throws<ArgumentException>(() =>
+            _service.DeleteFile(Guid.Empty, UploadType.IMAGE, "file.pdf")
         );
     }
 
     [Fact(Skip = "This test is disabled")]
     public void Should_FailDeletingFile_WhenFileDoesNotExist()
     {
-        Assert.Throws<FileNotFoundException>(
-            () => _service.DeleteFile(Guid.NewGuid(), UploadType.IMAGE, "file.pdf")
+        Assert.Throws<FileNotFoundException>(() =>
+            _service.DeleteFile(Guid.NewGuid(), UploadType.IMAGE, "file.pdf")
         );
     }
 
     [Fact(Skip = "This test is disabled")]
     public void Should_FailDeletingFile_WhenFileNameIsInvalid()
     {
-        Assert.Throws<ArgumentException>(
-            () => _service.DeleteFile(Guid.NewGuid(), UploadType.IMAGE, "")
+        Assert.Throws<ArgumentException>(() =>
+            _service.DeleteFile(Guid.NewGuid(), UploadType.IMAGE, "")
         );
     }
 

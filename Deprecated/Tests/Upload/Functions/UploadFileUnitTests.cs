@@ -7,8 +7,8 @@ public partial class UploadServiceUnitTests
     [Fact(Skip = "This test is disabled")]
     public async Task Should_FailUploadingFile_WhenUserIdIsEmpty()
     {
-        await Assert.ThrowsAsync<ArgumentException>(
-            () => _service.UploadFile(_upload, Guid.Empty, UploadType.IMAGE)
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            _service.UploadFile(_upload, Guid.Empty, UploadType.IMAGE)
         );
     }
 
@@ -17,8 +17,8 @@ public partial class UploadServiceUnitTests
     {
         _file.Setup(obj => obj.Length).Returns(() => (_settings.MaxFileSizeMb + 1) * 1024 * 1024);
 
-        await Assert.ThrowsAsync<FormatException>(
-            () => _service.UploadFile(_upload, Guid.NewGuid(), UploadType.IMAGE)
+        await Assert.ThrowsAsync<FormatException>(() =>
+            _service.UploadFile(_upload, Guid.NewGuid(), UploadType.IMAGE)
         );
     }
 
@@ -28,8 +28,8 @@ public partial class UploadServiceUnitTests
         _file.Setup(obj => obj.Length).Returns(() => 5000);
         _file.Setup(obj => obj.FileName).Returns(() => "filename.txt");
 
-        await Assert.ThrowsAsync<FormatException>(
-            () => _service.UploadFile(_upload, Guid.NewGuid(), UploadType.IMAGE)
+        await Assert.ThrowsAsync<FormatException>(() =>
+            _service.UploadFile(_upload, Guid.NewGuid(), UploadType.IMAGE)
         );
     }
 

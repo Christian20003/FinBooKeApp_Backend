@@ -332,9 +332,8 @@ public partial class CategoryService : ICategoryService
         var parent = await _collection.GetCategory(category =>
             category.Children.Contains(categoryId)
         );
-        var sum = children.Aggregate<Category, decimal>(
-            0,
-            (sum, cat) => sum += cat.Limit?.Amount ?? 0
+        var sum = children.Aggregate<Category, decimal>(0, (sum, cat) =>
+            sum += cat.Limit?.Amount ?? 0
         );
         if (limit.Amount <= 0)
         {

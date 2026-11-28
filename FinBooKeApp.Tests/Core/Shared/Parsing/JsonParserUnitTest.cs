@@ -114,8 +114,8 @@ public class JsonParserUnitTest
     [Fact]
     public void Parse_WhenContentIsNotValidJson_ThrowException()
     {
-        Assert.Throws<JsonException>(
-            () => _parser.Parse<TestObject>("This is invalid json content")
+        Assert.Throws<JsonException>(() =>
+            _parser.Parse<TestObject>("This is invalid json content")
         );
     }
 }

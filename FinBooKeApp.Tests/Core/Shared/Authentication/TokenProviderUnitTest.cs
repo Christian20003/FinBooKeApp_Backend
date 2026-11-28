@@ -107,8 +107,8 @@ public partial class TokenProviderUnitTest
     {
         _verifyTokenPayload.Token = "InvalidToken";
 
-        Assert.ThrowsAny<SecurityTokenMalformedException>(
-            () => _provider.VerifyToken(_verifyTokenPayload)
+        Assert.ThrowsAny<SecurityTokenMalformedException>(() =>
+            _provider.VerifyToken(_verifyTokenPayload)
         );
     }
 

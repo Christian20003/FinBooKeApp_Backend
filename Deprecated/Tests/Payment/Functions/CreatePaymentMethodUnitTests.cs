@@ -11,8 +11,8 @@ public partial class PaymentMethodServiceUnitTests
     {
         _paymentMethod.Id = Guid.Empty;
 
-        await Assert.ThrowsAsync<ValidationException>(
-            () => _paymentMethodService.CreatePaymentMethod(_paymentMethod)
+        await Assert.ThrowsAsync<ValidationException>(() =>
+            _paymentMethodService.CreatePaymentMethod(_paymentMethod)
         );
     }
 
@@ -21,8 +21,8 @@ public partial class PaymentMethodServiceUnitTests
     {
         _paymentMethod.Id = _database.First().Id;
 
-        await Assert.ThrowsAsync<DuplicateEntityException>(
-            () => _paymentMethodService.CreatePaymentMethod(_paymentMethod)
+        await Assert.ThrowsAsync<DuplicateEntityException>(() =>
+            _paymentMethodService.CreatePaymentMethod(_paymentMethod)
         );
     }
 
@@ -31,8 +31,8 @@ public partial class PaymentMethodServiceUnitTests
     {
         _paymentMethod.UserId = Guid.Empty;
 
-        await Assert.ThrowsAsync<ValidationException>(
-            () => _paymentMethodService.CreatePaymentMethod(_paymentMethod)
+        await Assert.ThrowsAsync<ValidationException>(() =>
+            _paymentMethodService.CreatePaymentMethod(_paymentMethod)
         );
     }
 
@@ -41,8 +41,8 @@ public partial class PaymentMethodServiceUnitTests
     {
         _paymentMethod.Type = "g";
 
-        await Assert.ThrowsAsync<ValidationException>(
-            () => _paymentMethodService.CreatePaymentMethod(_paymentMethod)
+        await Assert.ThrowsAsync<ValidationException>(() =>
+            _paymentMethodService.CreatePaymentMethod(_paymentMethod)
         );
     }
 
@@ -51,8 +51,8 @@ public partial class PaymentMethodServiceUnitTests
     {
         _paymentMethod.Type = string.Concat(Enumerable.Repeat("x", 101));
 
-        await Assert.ThrowsAsync<ValidationException>(
-            () => _paymentMethodService.CreatePaymentMethod(_paymentMethod)
+        await Assert.ThrowsAsync<ValidationException>(() =>
+            _paymentMethodService.CreatePaymentMethod(_paymentMethod)
         );
     }
 
@@ -61,8 +61,8 @@ public partial class PaymentMethodServiceUnitTests
     {
         _paymentMethod.Instances.First().Id = Guid.Empty;
 
-        await Assert.ThrowsAsync<ValidationException>(
-            () => _paymentMethodService.CreatePaymentMethod(_paymentMethod)
+        await Assert.ThrowsAsync<ValidationException>(() =>
+            _paymentMethodService.CreatePaymentMethod(_paymentMethod)
         );
     }
 
@@ -71,8 +71,8 @@ public partial class PaymentMethodServiceUnitTests
     {
         _paymentMethod.Instances.First().Name = "g";
 
-        await Assert.ThrowsAsync<ValidationException>(
-            () => _paymentMethodService.CreatePaymentMethod(_paymentMethod)
+        await Assert.ThrowsAsync<ValidationException>(() =>
+            _paymentMethodService.CreatePaymentMethod(_paymentMethod)
         );
     }
 
@@ -81,8 +81,8 @@ public partial class PaymentMethodServiceUnitTests
     {
         _paymentMethod.Instances.First().Name = string.Concat(Enumerable.Repeat("x", 101));
 
-        await Assert.ThrowsAsync<ValidationException>(
-            () => _paymentMethodService.CreatePaymentMethod(_paymentMethod)
+        await Assert.ThrowsAsync<ValidationException>(() =>
+            _paymentMethodService.CreatePaymentMethod(_paymentMethod)
         );
     }
 
@@ -91,8 +91,8 @@ public partial class PaymentMethodServiceUnitTests
     {
         _paymentMethod.Instances.First().Description = string.Concat(Enumerable.Repeat("x", 1001));
 
-        await Assert.ThrowsAsync<ValidationException>(
-            () => _paymentMethodService.CreatePaymentMethod(_paymentMethod)
+        await Assert.ThrowsAsync<ValidationException>(() =>
+            _paymentMethodService.CreatePaymentMethod(_paymentMethod)
         );
     }
 

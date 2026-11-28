@@ -17,8 +17,8 @@ public partial class CategoryServiceUnitTests
     {
         _category.Id = _database.First().Id;
 
-        await Assert.ThrowsAsync<DuplicateEntityException>(
-            () => _service.CreateCategory(_category)
+        await Assert.ThrowsAsync<DuplicateEntityException>(() =>
+            _service.CreateCategory(_category)
         );
     }
 
