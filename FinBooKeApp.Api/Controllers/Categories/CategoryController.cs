@@ -71,9 +71,25 @@ public partial class CategoryController(
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult> GetCategory(Guid id)
+    [ProducesResponseType(typeof(CategoryDTO), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(void), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(SingleErrorDTO), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(SingleErrorDTO), StatusCodes.Status500InternalServerError)]
+    public async Task<ActionResult<CategoryDTO>> GetCategory(
+        Guid id,
+        CancellationToken cancellationToken
+    )
     {
-        return Ok();
+        LogRequest(nameof(GetCategory), Activity.Current?.Id);
+        var userId = _claimProvider.GetUserId(HttpContext.User);
+        var result = await _service.GetCategoryAsync(id, Guid.Parse(userId), cancellationToken);
+        if (!result.HasValue())
+        {
+            var errorResponse = GetErrorDTO(result.ErrorCode);
+            return StatusCode(errorResponse.Status, errorResponse);
+        }
+        var response = new CategoryDTO(result.Value!.Category, result.Value!.CategoryLimit);
+        return Ok(response);
     }
 
     private BaseErrorDTO GetErrorDTO(CategoryServiceResultCode errorCode)
@@ -84,6 +100,11 @@ public partial class CategoryController(
             {
                 var text = _localizer.GetString("AlreadyExist");
                 return ErrorMapper.GetErrorDTO([text], ErrorType.BAD_REQUEST, "Name");
+            }
+            case CategoryServiceResultCode.CATEGORY_DOES_NOT_EXIST:
+            {
+                var text = _localizer.GetString("DoesNotExist");
+                return ErrorMapper.GetErrorDTO([text], ErrorType.NOT_FOUND);
             }
             case CategoryServiceResultCode.CHILD_CATEGORY_DOES_NOT_EXIST:
             {

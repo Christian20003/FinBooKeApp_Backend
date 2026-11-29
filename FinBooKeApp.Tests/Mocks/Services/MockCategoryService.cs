@@ -54,6 +54,30 @@ public static class MockCategoryService
         };
     }
 
+    public static GetCategoryResult GetCategoryResult()
+    {
+        return new GetCategoryResult
+        {
+            Category = new Category
+            {
+                Id = Guid.Empty,
+                UserId = Guid.Empty,
+                Name = "TestCategory",
+                Color = "#ffffff",
+            },
+            CategoryLimit =
+            [
+                new CategoryLimit
+                {
+                    CategoryId = Guid.Empty,
+                    Amount = 1000.0m,
+                    Start = DateTime.UtcNow,
+                    Period = TimePeriod.ONE_MONTH,
+                },
+            ],
+        };
+    }
+
     public static void SetReturnValueOfCreateCategoryAsync(
         Mock<ICategoryService> mock,
         CategoryServiceResultCode code
@@ -82,5 +106,35 @@ public static class MockCategoryService
             .ReturnsAsync(
                 new Result<CreateCategoryResult, CategoryServiceResultCode>(categoryResult)
             );
+    }
+
+    public static void SetReturnValueOfGetCategoryAsync(
+        Mock<ICategoryService> mock,
+        CategoryServiceResultCode code
+    )
+    {
+        mock.Setup(obj =>
+                obj.GetCategoryAsync(
+                    It.IsAny<Guid>(),
+                    It.IsAny<Guid>(),
+                    It.IsAny<CancellationToken>()
+                )
+            )
+            .ReturnsAsync(new Result<GetCategoryResult, CategoryServiceResultCode>(code));
+    }
+
+    public static void SetReturnValueOfGetCategoryAsync(
+        Mock<ICategoryService> mock,
+        GetCategoryResult categoryResult
+    )
+    {
+        mock.Setup(obj =>
+                obj.GetCategoryAsync(
+                    It.IsAny<Guid>(),
+                    It.IsAny<Guid>(),
+                    It.IsAny<CancellationToken>()
+                )
+            )
+            .ReturnsAsync(new Result<GetCategoryResult, CategoryServiceResultCode>(categoryResult));
     }
 }

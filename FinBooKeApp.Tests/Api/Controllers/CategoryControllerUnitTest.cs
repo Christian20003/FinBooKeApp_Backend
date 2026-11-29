@@ -130,4 +130,33 @@ public class CategoryControllerUnitTest
         var body = Assert.IsType<CategoryResponseDTO>(result.Value);
         Assert.NotEmpty(body.ModifiedCategories);
     }
+
+    [Fact]
+    public async Task GetCategory_WhenCategoryServiceReturnsErrorResultCode_ReturnCorrespondingStatusCode()
+    {
+        MockCategoryService.SetReturnValueOfGetCategoryAsync(
+            _service,
+            CategoryServiceResultCode.CATEGORY_DOES_NOT_EXIST
+        );
+
+        var response = await _controller.GetCategory(Guid.Empty, new CancellationToken());
+
+        var result = Assert.IsType<ObjectResult>(response.Result);
+        Assert.Equal(StatusCodes.Status404NotFound, result.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetCategory_WhenCategoryServiceReturnsValidResult_ReturnFoundCategoryWithLimit()
+    {
+        var serviceResult = MockCategoryService.GetCategoryResult();
+        MockCategoryService.SetReturnValueOfGetCategoryAsync(_service, serviceResult);
+
+        var response = await _controller.GetCategory(Guid.Empty, new CancellationToken());
+
+        var result = Assert.IsType<OkObjectResult>(response.Result);
+        Assert.Equal(StatusCodes.Status200OK, result.StatusCode);
+        var body = Assert.IsType<CategoryDTO>(result.Value);
+        Assert.Equal(serviceResult.Category.Id, body.Id);
+        Assert.Single(body.Limits);
+    }
 }

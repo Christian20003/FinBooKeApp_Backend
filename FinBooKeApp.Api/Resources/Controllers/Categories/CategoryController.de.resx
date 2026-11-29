@@ -120,6 +120,9 @@
   <data name="AlreadyExist" xml:space="preserve">
     <value>Die angegebene Kategorie existiert bereits.</value>
   </data>
+  <data name="DoesNotExist" xml:space="preserve">
+    <value>Die angegebene Kategorie existiert nicht.</value>
+  </data>
   <data name="ChildDoesNotExist" xml:space="preserve">
     <value>Die angegebene Kind-Kategorie existiert nicht.</value>
   </data>
