@@ -20,7 +20,7 @@ public class CategoryControllerUnitTest
     {
         var logger = new Mock<ILogger<CategoryController>>();
         var localizer = MockStringLocalizer.GetMock<CategoryController>();
-        var claimProvider = MockClaimProvider.GetMock();
+        var claimProvider = MockClaimProvider.GetMock(MockCategoryService.USER_ID);
         var httpContext = MockHttpContext.GetMock();
         _service = MockCategoryService.GetMock();
 
@@ -158,5 +158,62 @@ public class CategoryControllerUnitTest
         var body = Assert.IsType<CategoryDTO>(result.Value);
         Assert.Equal(serviceResult.Category.Id, body.Id);
         Assert.Single(body.Limits);
+    }
+
+    [Fact]
+    public async Task GetCategories_WhenCategoryServiceReturnsErrorResultCode_ReturnCorrespondingStatusCode()
+    {
+        MockCategoryService.SetReturnValueOfGetCategoriesAsync(
+            _service,
+            CategoryServiceResultCode.CATEGORY_DOES_NOT_EXIST
+        );
+
+        var response = await _controller.GetCategories(new CancellationToken());
+
+        var result = Assert.IsType<ObjectResult>(response.Result);
+        Assert.Equal(StatusCodes.Status404NotFound, result.StatusCode);
+    }
+
+    [Fact]
+    public async Task GetCategories_WhenCategoryServiceReturnsValidResult_ReturnAllCategoriesFromUser()
+    {
+        var serviceResult = MockCategoryService.GetCategoriesResult();
+        MockCategoryService.SetReturnValueOfGetCategoriesAsync(_service, serviceResult);
+
+        var response = await _controller.GetCategories(new CancellationToken());
+
+        var result = Assert.IsType<OkObjectResult>(response.Result);
+        Assert.Equal(StatusCodes.Status200OK, result.StatusCode);
+        var body = Assert.IsType<List<CategoryDTO>>(result.Value);
+        Assert.Equal(serviceResult.Categories.Count, body.Count);
+        Assert.All(body, item =>
+            serviceResult.Categories.Exists(category => category.Id == item.Id)
+        );
+    }
+
+    [Fact]
+    public async Task GetCategories_WhenCategoryServiceReturnsValidResult_ReturnAllLimitsFromUser()
+    {
+        var serviceResult = MockCategoryService.GetCategoriesResult();
+        MockCategoryService.SetReturnValueOfGetCategoriesAsync(_service, serviceResult);
+
+        var response = await _controller.GetCategories(new CancellationToken());
+
+        var result = Assert.IsType<OkObjectResult>(response.Result);
+        var body = Assert.IsType<List<CategoryDTO>>(result.Value);
+
+        foreach (var category in body)
+        {
+            var expectedLimits = serviceResult
+                .CategoryLimits.Where(limit => limit.CategoryId == category.Id)
+                .OrderByDescending(limit => limit.Start)
+                .ToList();
+
+            Assert.Equal(expectedLimits.Count, category.Limits.Count);
+            Assert.Equal(
+                expectedLimits.Select(limit => limit.Start),
+                category.Limits.Select(limit => limit.Start)
+            );
+        }
     }
 }

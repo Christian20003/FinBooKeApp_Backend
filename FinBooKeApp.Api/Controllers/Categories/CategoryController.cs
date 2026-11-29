@@ -92,6 +92,34 @@ public partial class CategoryController(
         return Ok(response);
     }
 
+    [HttpGet]
+    [ProducesResponseType(typeof(List<CategoryDTO>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(void), StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(typeof(SingleErrorDTO), StatusCodes.Status500InternalServerError)]
+    public async Task<ActionResult<List<CategoryDTO>>> GetCategories(
+        CancellationToken cancellationToken
+    )
+    {
+        LogRequest(nameof(GetCategories), Activity.Current?.Id);
+        var userId = _claimProvider.GetUserId(HttpContext.User);
+        var result = await _service.GetCategoriesAsync(Guid.Parse(userId), cancellationToken);
+        if (!result.HasValue())
+        {
+            var errorResponse = GetErrorDTO(result.ErrorCode);
+            return StatusCode(errorResponse.Status, errorResponse);
+        }
+        var response = new List<CategoryDTO>();
+        foreach (var category in result.Value!.Categories)
+        {
+            var limits = result
+                .Value!.CategoryLimits.Where(limit => limit.CategoryId == category.Id)
+                .OrderByDescending(limit => limit.Start)
+                .ToList();
+            response.Add(new CategoryDTO(category, limits));
+        }
+        return Ok(response);
+    }
+
     private BaseErrorDTO GetErrorDTO(CategoryServiceResultCode errorCode)
     {
         switch (errorCode)
