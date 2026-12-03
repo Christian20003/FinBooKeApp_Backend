@@ -1,0 +1,182 @@
+[
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f01",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e01",
+    "Amount": 1100.00,
+    "Period": 1,
+    "Start": "2026-11-01T00:00:00Z",
+    "CreatedAt": "2026-10-25T09:00:00Z",
+    "ModifiedAt": "2026-10-25T09:00:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f02",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e01",
+    "Amount": 1250.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T09:00:00Z",
+    "ModifiedAt": "2026-11-25T09:00:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f03",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e02",
+    "Amount": 650.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T09:05:00Z",
+    "ModifiedAt": "2026-11-25T09:05:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f04",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e03",
+    "Amount": 250.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T09:10:00Z",
+    "ModifiedAt": "2026-11-25T09:10:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f05",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e04",
+    "Amount": 230.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T09:15:00Z",
+    "ModifiedAt": "2026-11-25T09:15:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f06",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e05",
+    "Amount": 550.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T09:20:00Z",
+    "ModifiedAt": "2026-11-25T09:20:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f07",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e06",
+    "Amount": 120.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T09:25:00Z",
+    "ModifiedAt": "2026-11-25T09:25:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f08",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e07",
+    "Amount": 430.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T09:30:00Z",
+    "ModifiedAt": "2026-11-25T09:30:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f09",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e08",
+    "Amount": 220.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T09:35:00Z",
+    "ModifiedAt": "2026-11-25T09:35:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f10",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e09",
+    "Amount": 140.00,
+    "Period": 3,
+    "Start": "2026-10-01T00:00:00Z",
+    "CreatedAt": "2026-09-25T09:40:00Z",
+    "ModifiedAt": "2026-09-25T09:40:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f11",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e09",
+    "Amount": 160.00,
+    "Period": 3,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T09:40:00Z",
+    "ModifiedAt": "2026-11-25T09:40:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f12",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e10",
+    "Amount": 480.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T09:45:00Z",
+    "ModifiedAt": "2026-11-25T09:45:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f13",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e11",
+    "Amount": 220.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T09:50:00Z",
+    "ModifiedAt": "2026-11-25T09:50:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f14",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e12",
+    "Amount": 60.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T09:55:00Z",
+    "ModifiedAt": "2026-11-25T09:55:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f15",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e13",
+    "Amount": 200.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T10:00:00Z",
+    "ModifiedAt": "2026-11-25T10:00:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f16",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e14",
+    "Amount": 45.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T10:05:00Z",
+    "ModifiedAt": "2026-11-25T10:05:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f17",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e15",
+    "Amount": 95.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T10:10:00Z",
+    "ModifiedAt": "2026-11-25T10:10:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f18",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e16",
+    "Amount": 240.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T10:15:00Z",
+    "ModifiedAt": "2026-11-25T10:15:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f19",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e17",
+    "Amount": 120.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T10:20:00Z",
+    "ModifiedAt": "2026-11-25T10:20:00Z"
+  },
+  {
+    "Id": "d2c3b95e-8a7f-4f42-8b31-2e4a6c8d0f20",
+    "CategoryId": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e18",
+    "Amount": 80.00,
+    "Period": 1,
+    "Start": "2026-12-01T00:00:00Z",
+    "CreatedAt": "2026-11-25T10:25:00Z",
+    "ModifiedAt": "2026-11-25T10:25:00Z"
+  }
+]

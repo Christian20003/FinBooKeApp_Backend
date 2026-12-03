@@ -1,39 +1,184 @@
 [
-    {
-        "Id": "d902eb2b-c60f-402e-a236-a75f77b0d3cb",
-        "Name": "Home",
-        "Color": "rgb(80, 80, 80)",
-        "UserId": "8851855e-1971-428c-93aa-07697cc53199",
-        "Limit": {
-            "Amount": 550,
-            "PeriodDays": 30
-        }
-    },
-    {
-        "Id": "c8532595-9b20-4eea-9357-616c2e2f503f",
-        "Name": "Hobbies",
-        "Color": "rgb(160, 80, 190)",
-        "Children": ["03612804-3445-4f07-8321-f512b1be0279", "e56c6914-75f9-4f11-8518-8f7e550eeabc"],
-        "UserId": "8851855e-1971-428c-93aa-07697cc53199"
-    },
-    {
-        "Id": "03612804-3445-4f07-8321-f512b1be0279",
-        "Name": "Club",
-        "Color": "rgb(200, 50, 20)",
-        "UserId": "8851855e-1971-428c-93aa-07697cc53199",
-        "Limit": {
-            "Amount": 400,
-            "PeriodDays": 30
-        }
-    },
-    {
-        "Id": "e56c6914-75f9-4f11-8518-8f7e550eeabc",
-        "Name": "Bike",
-        "Color": "rgb(200, 50, 20)",
-        "UserId": "8851855e-1971-428c-93aa-07697cc53199",
-        "Limit": {
-            "Amount": 300,
-            "PeriodDays": 30
-        }
-    }
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e01",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Home",
+    "Color": "rgb(72, 120, 168)",
+    "Children": [
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e02",
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e03",
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e04"
+    ],
+    "CreatedAt": "2025-01-05T10:00:00Z",
+    "ModifiedAt": "2026-11-20T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e02",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Groceries",
+    "Color": "rgb(76, 175, 80)",
+    "Children": [],
+    "CreatedAt": "2025-01-06T10:00:00Z",
+    "ModifiedAt": "2026-11-18T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e03",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Household supplies",
+    "Color": "rgb(139, 195, 74)",
+    "Children": [],
+    "CreatedAt": "2025-01-07T10:00:00Z",
+    "ModifiedAt": "2026-11-18T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e04",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Utilities",
+    "Color": "rgb(255, 193, 7)",
+    "Children": [],
+    "CreatedAt": "2025-01-08T10:00:00Z",
+    "ModifiedAt": "2026-11-18T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e05",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Getting around",
+    "Color": "rgb(33, 150, 243)",
+    "Children": [
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e06",
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e07"
+    ],
+    "CreatedAt": "2025-02-01T10:00:00Z",
+    "ModifiedAt": "2026-11-20T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e06",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Public transit",
+    "Color": "rgb(3, 169, 244)",
+    "Children": [],
+    "CreatedAt": "2025-02-02T10:00:00Z",
+    "ModifiedAt": "2026-11-18T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e07",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Car expenses",
+    "Color": "rgb(0, 121, 107)",
+    "Children": [
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e08",
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e09"
+    ],
+    "CreatedAt": "2025-02-03T10:00:00Z",
+    "ModifiedAt": "2026-11-20T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e08",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Fuel",
+    "Color": "rgb(0, 150, 136)",
+    "Children": [],
+    "CreatedAt": "2025-02-04T10:00:00Z",
+    "ModifiedAt": "2026-11-18T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e09",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Maintenance",
+    "Color": "rgb(0, 188, 212)",
+    "Children": [],
+    "CreatedAt": "2025-02-05T10:00:00Z",
+    "ModifiedAt": "2026-11-18T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e10",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Experiences",
+    "Color": "rgb(156, 39, 176)",
+    "Children": [
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e11",
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e12",
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e13"
+    ],
+    "CreatedAt": "2025-03-01T10:00:00Z",
+    "ModifiedAt": "2026-11-20T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e11",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Dining out",
+    "Color": "rgb(233, 30, 99)",
+    "Children": [],
+    "CreatedAt": "2025-03-02T10:00:00Z",
+    "ModifiedAt": "2026-11-18T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e12",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Coffee & treats",
+    "Color": "rgb(121, 85, 72)",
+    "Children": [],
+    "CreatedAt": "2025-03-03T10:00:00Z",
+    "ModifiedAt": "2026-11-18T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e13",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Hobbies",
+    "Color": "rgb(103, 58, 183)",
+    "Children": [
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e14",
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e15"
+    ],
+    "CreatedAt": "2025-03-04T10:00:00Z",
+    "ModifiedAt": "2026-11-20T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e14",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Books",
+    "Color": "rgb(63, 81, 181)",
+    "Children": [],
+    "CreatedAt": "2025-03-05T10:00:00Z",
+    "ModifiedAt": "2026-11-18T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e15",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Climbing gym",
+    "Color": "rgb(255, 87, 34)",
+    "Children": [],
+    "CreatedAt": "2025-03-06T10:00:00Z",
+    "ModifiedAt": "2026-11-18T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e16",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Wellbeing",
+    "Color": "rgb(0, 150, 136)",
+    "Children": [
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e17",
+      "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e18"
+    ],
+    "CreatedAt": "2025-04-01T10:00:00Z",
+    "ModifiedAt": "2026-11-20T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e17",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Fitness",
+    "Color": "rgb(76, 175, 80)",
+    "Children": [],
+    "CreatedAt": "2025-04-02T10:00:00Z",
+    "ModifiedAt": "2026-11-18T10:00:00Z"
+  },
+  {
+    "Id": "c1b2a84d-7f6e-4e31-9a20-1d3f5b7c9e18",
+    "UserId": "8851855e-1971-428c-93aa-07697cc53199",
+    "Name": "Pharmacy",
+    "Color": "rgb(244, 67, 54)",
+    "Children": [],
+    "CreatedAt": "2025-04-03T10:00:00Z",
+    "ModifiedAt": "2026-11-18T10:00:00Z"
+  }
 ]

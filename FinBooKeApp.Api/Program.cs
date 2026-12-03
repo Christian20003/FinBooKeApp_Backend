@@ -78,7 +78,7 @@ builder.Services.AddScoped<IDataImportService, DataImportService>();
 builder.Services.AddTransient<ExceptionHandling>();
 
 // Import test data into database
-await builder.Services.ImportData();
+await builder.Services.ImportData(new CancellationToken());
 
 var app = builder.Build();
 

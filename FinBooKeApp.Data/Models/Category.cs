@@ -3,9 +3,9 @@ namespace FinBooKeApp.Data.Models;
 public class Category
 {
     public Guid Id { get; set; } = Guid.NewGuid();
-    public required Guid UserId { get; set; }
-    public required string Name { get; set; }
-    public required string Color { get; set; }
+    public Guid UserId { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string Color { get; set; } = string.Empty;
     public IEnumerable<Guid> Children { get; set; } = [];
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime ModifiedAt { get; set; } = DateTime.UtcNow;
@@ -14,10 +14,10 @@ public class Category
 public class CategoryLimit
 {
     public Guid Id { get; set; } = Guid.NewGuid();
-    public required Guid CategoryId { get; set; }
-    public required decimal Amount { get; set; }
-    public required TimePeriod Period { get; set; }
-    public required DateTime Start { get; set; }
+    public Guid CategoryId { get; set; }
+    public decimal Amount { get; set; }
+    public TimePeriod Period { get; set; }
+    public DateTime Start { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime ModifiedAt { get; set; } = DateTime.UtcNow;
 }

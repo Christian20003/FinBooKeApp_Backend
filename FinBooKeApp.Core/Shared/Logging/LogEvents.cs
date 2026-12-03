@@ -11,7 +11,9 @@ public static class LogEvents
     public const int AuthenticationResetPassword = 1004;
     public const int AuthenticationSendResetPasswordToken = 1005;
 
-    public const int DataImportUser = 1010;
+    public const int DataImportUserAccount = 1010;
+    public const int DataImportCategory = 1011;
+    public const int DataImportCategoryLimit = 1012;
 
     public const int ProfileChangeEmailToken = 1020;
     public const int ProfileChangeEmail = 1021;
@@ -37,7 +39,9 @@ public static class LogEvents
     public const int AuthenticationResetPasswordSuccess = 2004;
     public const int AuthenticationRefreshAccessTokenSuccess = 2005;
 
-    public const int DataImportUserSucess = 2010;
+    public const int DataImportUserAccountSucess = 2010;
+    public const int DataImportCategorySucess = 2011;
+    public const int DataImportCategoryLimitSucess = 2012;
 
     public const int ProfileChangeEmailTokenSuccess = 2020;
     public const int ProfileChangeEmailSuccess = 2021;
