@@ -120,41 +120,41 @@ public partial class CategoryController(
         return Ok(response);
     }
 
-    private BaseErrorDTO GetErrorDTO(CategoryServiceResultCode errorCode)
+    private BaseErrorDTO GetErrorDTO(ServiceResultCode errorCode)
     {
         switch (errorCode)
         {
-            case CategoryServiceResultCode.CATEGORY_ALREADY_EXIST:
+            case ServiceResultCode.CATEGORY_ALREADY_EXIST:
             {
                 var text = _localizer.GetString("AlreadyExist");
                 return ErrorMapper.GetErrorDTO([text], ErrorType.BAD_REQUEST, "Name");
             }
-            case CategoryServiceResultCode.CATEGORY_DOES_NOT_EXIST:
+            case ServiceResultCode.CATEGORY_DOES_NOT_EXIST:
             {
                 var text = _localizer.GetString("DoesNotExist");
                 return ErrorMapper.GetErrorDTO([text], ErrorType.NOT_FOUND);
             }
-            case CategoryServiceResultCode.CHILD_CATEGORY_DOES_NOT_EXIST:
+            case ServiceResultCode.CHILD_CATEGORY_DOES_NOT_EXIST:
             {
                 var text = _localizer.GetString("ChildDoesNotExist");
                 return ErrorMapper.GetErrorDTO([text], ErrorType.NOT_FOUND);
             }
-            case CategoryServiceResultCode.PARENT_CATEGORY_DOES_NOT_EXIST:
+            case ServiceResultCode.PARENT_CATEGORY_DOES_NOT_EXIST:
             {
                 var text = _localizer.GetString("ParentDoesNotExist");
                 return ErrorMapper.GetErrorDTO([text], ErrorType.NOT_FOUND);
             }
-            case CategoryServiceResultCode.DUPLICATE_CHILD_ID:
+            case ServiceResultCode.DUPLICATE_CHILD_ID:
             {
                 var text = _localizer.GetString("DuplicateChildId");
                 return ErrorMapper.GetErrorDTO([text], ErrorType.BAD_REQUEST, "Children");
             }
-            case CategoryServiceResultCode.INVALID_CATEGORY_LIMIT:
+            case ServiceResultCode.INVALID_CATEGORY_LIMIT:
             {
                 var text = _localizer.GetString("InvalidLimit");
                 return ErrorMapper.GetErrorDTO([text], ErrorType.BAD_REQUEST, "LimitAmount");
             }
-            case CategoryServiceResultCode.INVALID_CATEGORY_DEPENDENCY:
+            case ServiceResultCode.INVALID_CATEGORY_DEPENDENCY:
             {
                 var text = _localizer.GetString("InvalidDependency");
                 return ErrorMapper.GetErrorDTO([text], ErrorType.BAD_REQUEST, "Children");

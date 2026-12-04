@@ -55,32 +55,32 @@ public class CategoryControllerUnitTest
     {
         yield return new object[]
         {
-            CategoryServiceResultCode.CATEGORY_ALREADY_EXIST,
+            ServiceResultCode.CATEGORY_ALREADY_EXIST,
             StatusCodes.Status400BadRequest,
         };
         yield return new object[]
         {
-            CategoryServiceResultCode.DUPLICATE_CHILD_ID,
+            ServiceResultCode.DUPLICATE_CHILD_ID,
             StatusCodes.Status400BadRequest,
         };
         yield return new object[]
         {
-            CategoryServiceResultCode.CHILD_CATEGORY_DOES_NOT_EXIST,
+            ServiceResultCode.CHILD_CATEGORY_DOES_NOT_EXIST,
             StatusCodes.Status404NotFound,
         };
         yield return new object[]
         {
-            CategoryServiceResultCode.PARENT_CATEGORY_DOES_NOT_EXIST,
+            ServiceResultCode.PARENT_CATEGORY_DOES_NOT_EXIST,
             StatusCodes.Status404NotFound,
         };
         yield return new object[]
         {
-            CategoryServiceResultCode.INVALID_CATEGORY_DEPENDENCY,
+            ServiceResultCode.INVALID_CATEGORY_DEPENDENCY,
             StatusCodes.Status400BadRequest,
         };
         yield return new object[]
         {
-            CategoryServiceResultCode.INVALID_CATEGORY_LIMIT,
+            ServiceResultCode.INVALID_CATEGORY_LIMIT,
             StatusCodes.Status400BadRequest,
         };
     }
@@ -88,7 +88,7 @@ public class CategoryControllerUnitTest
     [Theory]
     [MemberData(nameof(CreateCategoryStatusTestData))]
     public async Task CreateCategory_WhenCategoryServiceReturnsErrorResultCode_ReturnCorrespondingStatusCode(
-        CategoryServiceResultCode code,
+        ServiceResultCode code,
         int expectedStatusCode
     )
     {
@@ -136,7 +136,7 @@ public class CategoryControllerUnitTest
     {
         MockCategoryService.SetReturnValueOfGetCategoryAsync(
             _service,
-            CategoryServiceResultCode.CATEGORY_DOES_NOT_EXIST
+            ServiceResultCode.CATEGORY_DOES_NOT_EXIST
         );
 
         var response = await _controller.GetCategory(Guid.Empty, new CancellationToken());
@@ -165,7 +165,7 @@ public class CategoryControllerUnitTest
     {
         MockCategoryService.SetReturnValueOfGetCategoriesAsync(
             _service,
-            CategoryServiceResultCode.CATEGORY_DOES_NOT_EXIST
+            ServiceResultCode.CATEGORY_DOES_NOT_EXIST
         );
 
         var response = await _controller.GetCategories(new CancellationToken());

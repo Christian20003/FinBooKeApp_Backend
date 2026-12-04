@@ -41,7 +41,7 @@ public class CategoryServiceUnitTest
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
         Assert.False(result.HasValue());
-        Assert.Equal(CategoryServiceResultCode.CATEGORY_ALREADY_EXIST, result.ErrorCode);
+        Assert.Equal(ServiceResultCode.CATEGORY_ALREADY_EXIST, result.ErrorCode);
     }
 
     [Fact]
@@ -61,7 +61,7 @@ public class CategoryServiceUnitTest
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
         Assert.False(result.HasValue());
-        Assert.Equal(CategoryServiceResultCode.INVALID_CATEGORY_DEPENDENCY, result.ErrorCode);
+        Assert.Equal(ServiceResultCode.INVALID_CATEGORY_DEPENDENCY, result.ErrorCode);
     }
 
     [Fact]
@@ -78,7 +78,7 @@ public class CategoryServiceUnitTest
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
         Assert.False(result.HasValue());
-        Assert.Equal(CategoryServiceResultCode.PARENT_CATEGORY_DOES_NOT_EXIST, result.ErrorCode);
+        Assert.Equal(ServiceResultCode.PARENT_CATEGORY_DOES_NOT_EXIST, result.ErrorCode);
     }
 
     [Fact]
@@ -95,7 +95,7 @@ public class CategoryServiceUnitTest
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
         Assert.False(result.HasValue());
-        Assert.Equal(CategoryServiceResultCode.CHILD_CATEGORY_DOES_NOT_EXIST, result.ErrorCode);
+        Assert.Equal(ServiceResultCode.CHILD_CATEGORY_DOES_NOT_EXIST, result.ErrorCode);
     }
 
     [Fact]
@@ -113,7 +113,7 @@ public class CategoryServiceUnitTest
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
         Assert.False(result.HasValue());
-        Assert.Equal(CategoryServiceResultCode.DUPLICATE_CHILD_ID, result.ErrorCode);
+        Assert.Equal(ServiceResultCode.DUPLICATE_CHILD_ID, result.ErrorCode);
     }
 
     [Fact]
@@ -133,7 +133,7 @@ public class CategoryServiceUnitTest
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
         Assert.False(result.HasValue());
-        Assert.Equal(CategoryServiceResultCode.INVALID_CATEGORY_LIMIT, result.ErrorCode);
+        Assert.Equal(ServiceResultCode.INVALID_CATEGORY_LIMIT, result.ErrorCode);
     }
 
     [Fact]
@@ -413,7 +413,7 @@ public class CategoryServiceUnitTest
         var result = await _service.GetCategoryAsync(category.Id, userId, new CancellationToken());
 
         Assert.False(result.HasValue());
-        Assert.Equal(CategoryServiceResultCode.CATEGORY_DOES_NOT_EXIST, result.ErrorCode);
+        Assert.Equal(ServiceResultCode.CATEGORY_DOES_NOT_EXIST, result.ErrorCode);
     }
 
     [Fact]
@@ -425,7 +425,7 @@ public class CategoryServiceUnitTest
         var result = await _service.GetCategoryAsync(categoryId, userId, new CancellationToken());
 
         Assert.False(result.HasValue());
-        Assert.Equal(CategoryServiceResultCode.CATEGORY_DOES_NOT_EXIST, result.ErrorCode);
+        Assert.Equal(ServiceResultCode.CATEGORY_DOES_NOT_EXIST, result.ErrorCode);
     }
 
     [Fact]

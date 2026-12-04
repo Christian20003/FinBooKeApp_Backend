@@ -56,7 +56,7 @@ public partial class CategoryService : ICategoryService
     private partial void LogCreateCategoryFailure(
         Guid userId,
         string name,
-        CategoryServiceResultCode errorCode
+        ServiceResultCode errorCode
     );
 
     [LoggerMessage(
@@ -67,6 +67,6 @@ public partial class CategoryService : ICategoryService
     private partial void LogGetCategoryFailure(
         Guid userId,
         Guid id,
-        CategoryServiceResultCode errorCode
+        ServiceResultCode errorCode
     );
 }

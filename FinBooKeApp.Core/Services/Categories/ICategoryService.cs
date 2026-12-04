@@ -5,16 +5,16 @@ namespace FinBooKeApp.Core.Services.Categories;
 
 public interface ICategoryService
 {
-    public Task<Result<CreateCategoryResult, CategoryServiceResultCode>> CreateCategoryAsync(
+    public Task<Result<CreateCategoryResult, ServiceResultCode>> CreateCategoryAsync(
         CreateCategoryParams parameters,
         CancellationToken cancellationToken
     );
-    public Task<Result<GetCategoryResult, CategoryServiceResultCode>> GetCategoryAsync(
+    public Task<Result<GetCategoryResult, ServiceResultCode>> GetCategoryAsync(
         Guid id,
         Guid userId,
         CancellationToken cancellationToken
     );
-    public Task<Result<GetCategoriesResult, CategoryServiceResultCode>> GetCategoriesAsync(
+    public Task<Result<GetCategoriesResult, ServiceResultCode>> GetCategoriesAsync(
         Guid userId,
         CancellationToken cancellationToken
     );

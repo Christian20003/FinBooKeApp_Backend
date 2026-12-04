@@ -1,6 +1,6 @@
 namespace FinBooKeApp.Core.Services.Categories.Models;
 
-public enum CategoryServiceResultCode
+public enum ServiceResultCode
 {
     OK = 1,
     CATEGORY_DOES_NOT_EXIST = 2,

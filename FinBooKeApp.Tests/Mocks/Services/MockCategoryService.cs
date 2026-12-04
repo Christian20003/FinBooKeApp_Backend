@@ -123,7 +123,7 @@ public static class MockCategoryService
 
     public static void SetReturnValueOfCreateCategoryAsync(
         Mock<ICategoryService> mock,
-        CategoryServiceResultCode code
+        ServiceResultCode code
     )
     {
         mock.Setup(obj =>
@@ -132,7 +132,7 @@ public static class MockCategoryService
                     It.IsAny<CancellationToken>()
                 )
             )
-            .ReturnsAsync(new Result<CreateCategoryResult, CategoryServiceResultCode>(code));
+            .ReturnsAsync(new Result<CreateCategoryResult, ServiceResultCode>(code));
     }
 
     public static void SetReturnValueOfCreateCategoryAsync(
@@ -147,13 +147,13 @@ public static class MockCategoryService
                 )
             )
             .ReturnsAsync(
-                new Result<CreateCategoryResult, CategoryServiceResultCode>(categoryResult)
+                new Result<CreateCategoryResult, ServiceResultCode>(categoryResult)
             );
     }
 
     public static void SetReturnValueOfGetCategoryAsync(
         Mock<ICategoryService> mock,
-        CategoryServiceResultCode code
+        ServiceResultCode code
     )
     {
         mock.Setup(obj =>
@@ -163,7 +163,7 @@ public static class MockCategoryService
                     It.IsAny<CancellationToken>()
                 )
             )
-            .ReturnsAsync(new Result<GetCategoryResult, CategoryServiceResultCode>(code));
+            .ReturnsAsync(new Result<GetCategoryResult, ServiceResultCode>(code));
     }
 
     public static void SetReturnValueOfGetCategoryAsync(
@@ -178,16 +178,16 @@ public static class MockCategoryService
                     It.IsAny<CancellationToken>()
                 )
             )
-            .ReturnsAsync(new Result<GetCategoryResult, CategoryServiceResultCode>(categoryResult));
+            .ReturnsAsync(new Result<GetCategoryResult, ServiceResultCode>(categoryResult));
     }
 
     public static void SetReturnValueOfGetCategoriesAsync(
         Mock<ICategoryService> mock,
-        CategoryServiceResultCode code
+        ServiceResultCode code
     )
     {
         mock.Setup(obj => obj.GetCategoriesAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new Result<GetCategoriesResult, CategoryServiceResultCode>(code));
+            .ReturnsAsync(new Result<GetCategoriesResult, ServiceResultCode>(code));
     }
 
     public static void SetReturnValueOfGetCategoriesAsync(
@@ -196,6 +196,6 @@ public static class MockCategoryService
     )
     {
         mock.Setup(obj => obj.GetCategoriesAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new Result<GetCategoriesResult, CategoryServiceResultCode>(result));
+            .ReturnsAsync(new Result<GetCategoriesResult, ServiceResultCode>(result));
     }
 }
