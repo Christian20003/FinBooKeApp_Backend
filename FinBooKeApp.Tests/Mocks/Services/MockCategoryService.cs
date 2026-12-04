@@ -146,9 +146,7 @@ public static class MockCategoryService
                     It.IsAny<CancellationToken>()
                 )
             )
-            .ReturnsAsync(
-                new Result<CreateCategoryResult, ServiceResultCode>(categoryResult)
-            );
+            .ReturnsAsync(new Result<CreateCategoryResult, ServiceResultCode>(categoryResult));
     }
 
     public static void SetReturnValueOfGetCategoryAsync(

@@ -12,7 +12,7 @@ public partial class CategoryService : ICategoryService
         return limit.Start.AddMonths(period) < now;
     }
 
-     private async Task<ServiceResultCode> ValidateCreateCategoryAsync(
+    private async Task<ServiceResultCode> ValidateCreateCategoryAsync(
         CreateCategoryParams param,
         List<Category> categories,
         List<CategoryLimit> limits,
@@ -57,10 +57,7 @@ public partial class CategoryService : ICategoryService
         }
     }
 
-    private static ServiceResultCode IsParentValid(
-        Guid? parentId,
-        List<Category> categories
-    )
+    private static ServiceResultCode IsParentValid(Guid? parentId, List<Category> categories)
     {
         if (parentId == null)
             return ServiceResultCode.OK;

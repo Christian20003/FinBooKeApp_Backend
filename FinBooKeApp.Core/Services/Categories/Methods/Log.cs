@@ -64,9 +64,5 @@ public partial class CategoryService : ICategoryService
         Level = LogLevel.Information,
         Message = "Category: Get category failure - UserId: {UserId}, Id: {id}, ErrorCode: {ErrorCode}"
     )]
-    private partial void LogGetCategoryFailure(
-        Guid userId,
-        Guid id,
-        ServiceResultCode errorCode
-    );
+    private partial void LogGetCategoryFailure(Guid userId, Guid id, ServiceResultCode errorCode);
 }

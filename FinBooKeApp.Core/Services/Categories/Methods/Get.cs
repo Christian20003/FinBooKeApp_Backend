@@ -92,11 +92,7 @@ public partial class CategoryService : ICategoryService
         CancellationToken cancellationToken
     )
     {
-        var category = await _categoryCollection.SelectParentAsync(
-            id,
-            userId,
-            cancellationToken
-        );
+        var category = await _categoryCollection.SelectParentAsync(id, userId, cancellationToken);
         if (category != null)
             categories.Add(category);
     }
