@@ -16,10 +16,6 @@ public record CategoryRequestDTO : IValidatableObject
         ErrorMessageResourceName = nameof(DataAnnotationValidation.MissingCategoryColor),
         ErrorMessageResourceType = typeof(DataAnnotationValidation)
     )]
-    [Color(
-        ErrorMessageResourceName = nameof(DataAnnotationValidation.InvalidCategoryColor),
-        ErrorMessageResourceType = typeof(DataAnnotationValidation)
-    )]
     public required string Color { init; get; }
 
     [Guid(
@@ -47,6 +43,14 @@ public record CategoryRequestDTO : IValidatableObject
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         var result = new List<ValidationResult>();
+
+        if (!Core.Shared.Types.Color.IsValid(Color))
+        {
+            result.Add(
+                new ValidationResult(DataAnnotationValidation.InvalidCategoryColor, [nameof(Color)])
+            );
+        }
+
         var required = LimitAmount != null || LimitMonthlyPeriod != null || LimitStart != null;
         if (LimitAmount is null && required)
         {
