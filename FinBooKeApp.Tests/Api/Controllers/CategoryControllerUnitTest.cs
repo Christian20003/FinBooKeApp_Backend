@@ -113,7 +113,7 @@ public class CategoryControllerUnitTest
         var result = Assert.IsType<CreatedAtActionResult>(response.Result);
         Assert.Equal(StatusCodes.Status201Created, result.StatusCode);
         var body = Assert.IsType<CategoryResponseDTO>(result.Value);
-        Assert.Equal(serviceResult.CreatedCategory.Name, body.Category.Name);
+        Assert.Equal(serviceResult.PrimaryEntity.Category.Name, body.Category.Name);
     }
 
     [Fact]
@@ -185,10 +185,8 @@ public class CategoryControllerUnitTest
         var result = Assert.IsType<OkObjectResult>(response.Result);
         Assert.Equal(StatusCodes.Status200OK, result.StatusCode);
         var body = Assert.IsType<List<CategoryDTO>>(result.Value);
-        Assert.Equal(serviceResult.Categories.Count, body.Count);
-        Assert.All(body, item =>
-            serviceResult.Categories.Exists(category => category.Id == item.Id)
-        );
+        Assert.Equal(serviceResult.Count, body.Count);
+        Assert.All(body, item => serviceResult.Exists(category => category.Category.Id == item.Id));
     }
 
     [Fact]
@@ -205,8 +203,8 @@ public class CategoryControllerUnitTest
         foreach (var category in body)
         {
             var expectedLimits = serviceResult
-                .CategoryLimits.Where(limit => limit.CategoryId == category.Id)
-                .OrderByDescending(limit => limit.Start)
+                .SelectMany(summary => summary.CategoryLimits)
+                .Where(limit => limit.CategoryId == category.Id)
                 .ToList();
 
             Assert.Equal(expectedLimits.Count, category.Limits.Count);

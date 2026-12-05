@@ -174,10 +174,11 @@ public class CategoryServiceUnitTest
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
         Assert.True(result.HasValue());
-        Assert.Equal(param.Name, result.Value!.CreatedCategory.Name);
-        Assert.Equal(param.Color, result.Value!.CreatedCategory.Color);
-        Assert.Equal(param.UserId, result.Value!.CreatedCategory.UserId);
-        Assert.Contains(result.Value!.CreatedCategory.Children, id => id == child.Id);
+        var insert = result.Value!.PrimaryEntity.Category;
+        Assert.Equal(param.Name, insert.Name);
+        Assert.Equal(param.Color, insert.Color);
+        Assert.Equal(param.UserId, insert.UserId);
+        Assert.Contains(insert.Children, id => id == child.Id);
     }
 
     [Fact]
@@ -195,7 +196,8 @@ public class CategoryServiceUnitTest
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
         Assert.True(result.HasValue());
-        Assert.Contains(result.Value!.CreatedCategory.Id, parent.Children);
+        var insert = result.Value!.PrimaryEntity.Category;
+        Assert.Contains(insert.Id, parent.Children);
     }
 
     [Fact]
@@ -213,7 +215,7 @@ public class CategoryServiceUnitTest
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
         Assert.True(result.HasValue());
-        Assert.Contains(result.Value!.ModifiedCategories, item => item.Id == parent.Id);
+        Assert.Contains(result.Value!.DependentEntites, item => item.Category.Id == parent.Id);
     }
 
     [Fact]
@@ -253,7 +255,10 @@ public class CategoryServiceUnitTest
 
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
-        Assert.Contains(result.Value!.ModifiedCategoryLimits, item => item.Id == parentLimit.Id);
+        Assert.Contains(
+            result.Value!.DependentEntites.SelectMany(item => item.CategoryLimits),
+            item => item.Id == parentLimit.Id
+        );
     }
 
     [Fact]
@@ -322,7 +327,10 @@ public class CategoryServiceUnitTest
         var newLimit = _database
             .CategoryLimits.OrderByDescending(item => item.CreatedAt)
             .First(item => item.CategoryId == parent.Id);
-        Assert.Contains(result.Value!.ModifiedCategoryLimits, item => item.Id == newLimit.Id);
+        Assert.Contains(
+            result.Value!.DependentEntites.SelectMany(item => item.CategoryLimits),
+            item => item.Id == newLimit.Id
+        );
     }
 
     [Fact]
@@ -358,7 +366,7 @@ public class CategoryServiceUnitTest
 
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
-        Assert.Contains(result.Value!.ModifiedCategories, item => item.Id == parent.Id);
+        Assert.Contains(result.Value!.DependentEntites, item => item.Category.Id == parent.Id);
     }
 
     [Fact]
@@ -377,7 +385,7 @@ public class CategoryServiceUnitTest
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
         Assert.True(result.HasValue());
-        var newLimit = _database.GetLimit(result.Value!.CreatedCategory.Id);
+        var newLimit = _database.GetLimit(result.Value!.PrimaryEntity.Category.Id);
         Assert.Equal(param.LimitAmount, newLimit.Amount);
         Assert.Equal(param.LimitStartDate, newLimit.Start);
         Assert.Equal(param.LimitTimePeriod, newLimit.Period);
@@ -399,9 +407,10 @@ public class CategoryServiceUnitTest
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
 
         Assert.True(result.HasValue());
-        Assert.Equal(param.LimitAmount, result.Value!.CreatedLimit!.Amount);
-        Assert.Equal(param.LimitStartDate, result.Value!.CreatedLimit!.Start);
-        Assert.Equal(param.LimitTimePeriod, result.Value!.CreatedLimit!.Period);
+        var createdLimit = Assert.Single(result.Value!.PrimaryEntity.CategoryLimits);
+        Assert.Equal(param.LimitAmount, createdLimit.Amount);
+        Assert.Equal(param.LimitStartDate, createdLimit.Start);
+        Assert.Equal(param.LimitTimePeriod, createdLimit.Period);
     }
 
     [Fact]
@@ -450,8 +459,8 @@ public class CategoryServiceUnitTest
         var result = await _service.GetCategoryAsync(category.Id, userId, new CancellationToken());
 
         Assert.True(result.HasValue());
-        Assert.Single(result.Value!.CategoryLimit);
-        var returnedLimit = result.Value!.CategoryLimit.First();
+        Assert.Single(result.Value!.CategoryLimits);
+        var returnedLimit = result.Value!.CategoryLimits.First();
         Assert.Equal(limit, returnedLimit);
     }
 
@@ -463,8 +472,7 @@ public class CategoryServiceUnitTest
         var result = await _service.GetCategoriesAsync(userId, new CancellationToken());
 
         Assert.True(result.HasValue());
-        Assert.Empty(result.Value!.Categories);
-        Assert.Empty(result.Value!.CategoryLimits);
+        Assert.Empty(result.Value!);
     }
 
     [Fact]
@@ -475,11 +483,11 @@ public class CategoryServiceUnitTest
         var result = await _service.GetCategoriesAsync(userId, new CancellationToken());
 
         Assert.True(result.HasValue());
-        Assert.Equal(_database.Categories.Count, result.Value!.Categories.Count);
+        Assert.Equal(_database.Categories.Count, result.Value!.Count);
 
-        foreach (var category in result.Value!.Categories)
+        foreach (var category in result.Value!)
         {
-            Assert.Contains(category, _database.Categories);
+            Assert.Contains(category.Category, _database.Categories);
         }
     }
 
@@ -491,9 +499,9 @@ public class CategoryServiceUnitTest
         var result = await _service.GetCategoriesAsync(userId, new CancellationToken());
 
         Assert.True(result.HasValue());
-        Assert.Equal(_database.CategoryLimits.Count, result.Value!.CategoryLimits.Count);
-
-        foreach (var limit in result.Value!.CategoryLimits)
+        var returnedLimits = result.Value!.SelectMany(item => item.CategoryLimits).ToList();
+        Assert.Equal(_database.CategoryLimits.Count, returnedLimits.Count);
+        foreach (var limit in returnedLimits)
         {
             Assert.Contains(limit, _database.CategoryLimits);
         }

@@ -6,7 +6,7 @@ namespace FinBooKeApp.Core.Services.Categories;
 
 public partial class CategoryService : ICategoryService
 {
-    public async Task<Result<CreateCategoryResult, ServiceResultCode>> CreateCategoryAsync(
+    public async Task<Result<UpdateCategoryResult, ServiceResultCode>> CreateCategoryAsync(
         CreateCategoryParams parameters,
         CancellationToken cancellationToken
     )
@@ -22,11 +22,23 @@ public partial class CategoryService : ICategoryService
         if (validation != ServiceResultCode.OK)
         {
             LogCreateCategoryFailure(parameters.UserId, parameters.Name, validation);
-            return new Result<CreateCategoryResult, ServiceResultCode>(validation);
+            return new Result<UpdateCategoryResult, ServiceResultCode>(validation);
         }
-        var result = await UpdateDatabaseAsync(parameters, categories, limits, cancellationToken);
+        var (categoryUpdates, limitUpdates) = await UpdateDatabaseAsync(
+            parameters,
+            categories,
+            limits,
+            cancellationToken
+        );
+        var primary = categoryUpdates.First(update => update.Name == parameters.Name);
+        var dependencies = categoryUpdates.Where(update => update.Name != parameters.Name).ToList();
+        var result = new UpdateCategoryResult
+        {
+            PrimaryEntity = GetCategorySummary(primary, limitUpdates),
+            DependentEntites = GetCategorySummaries(dependencies, limitUpdates),
+        };
         LogCreateCategorySuccess(parameters.UserId, parameters.Name);
-        return new Result<CreateCategoryResult, ServiceResultCode>(result);
+        return new Result<UpdateCategoryResult, ServiceResultCode>(result);
     }
 
     private Category CreateCategory(string name, string color, Guid userId, List<Guid>? children)
@@ -60,13 +72,9 @@ public partial class CategoryService : ICategoryService
         return limit;
     }
 
-    private Category? AddChildId(Guid childId, Guid? parentId, List<Category> categories)
+    private Category AddChildId(Guid childId, Guid parentId, List<Category> categories)
     {
-        if (parentId == null)
-            return null;
-        var parent = categories.FirstOrDefault(category => category.Id == parentId.Value);
-        if (parent == null)
-            return null;
+        var parent = categories.First(category => category.Id == parentId);
         parent.Children = [.. parent.Children, childId];
         _categoryCollection.Update(parent);
         return parent;

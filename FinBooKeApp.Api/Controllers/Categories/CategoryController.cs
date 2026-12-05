@@ -61,12 +61,7 @@ public partial class CategoryController(
             var errorResponse = GetErrorDTO(result.ErrorCode);
             return StatusCode(errorResponse.Status, errorResponse);
         }
-        var response = new CategoryResponseDTO(
-            result.Value!.CreatedCategory,
-            result.Value!.CreatedLimit,
-            result.Value!.ModifiedCategories,
-            result.Value!.ModifiedCategoryLimits
-        );
+        var response = new CategoryResponseDTO(result.Value!);
         return CreatedAtAction(nameof(GetCategory), new { id = response.Category.Id }, response);
     }
 
@@ -88,7 +83,7 @@ public partial class CategoryController(
             var errorResponse = GetErrorDTO(result.ErrorCode);
             return StatusCode(errorResponse.Status, errorResponse);
         }
-        var response = new CategoryDTO(result.Value!.Category, result.Value!.CategoryLimit);
+        var response = new CategoryDTO(result.Value!.Category, result.Value!.CategoryLimits);
         return Ok(response);
     }
 
@@ -109,13 +104,9 @@ public partial class CategoryController(
             return StatusCode(errorResponse.Status, errorResponse);
         }
         var response = new List<CategoryDTO>();
-        foreach (var category in result.Value!.Categories)
+        foreach (var summary in result.Value!)
         {
-            var limits = result
-                .Value!.CategoryLimits.Where(limit => limit.CategoryId == category.Id)
-                .OrderByDescending(limit => limit.Start)
-                .ToList();
-            response.Add(new CategoryDTO(category, limits));
+            response.Add(new CategoryDTO(summary.Category, summary.CategoryLimits));
         }
         return Ok(response);
     }

@@ -1,3 +1,4 @@
+using FinBooKeApp.Core.Services.Categories.Models;
 using FinBooKeApp.Data.Models;
 
 namespace FinBooKeApp.Api.Controllers.Categories.Models;
@@ -7,20 +8,17 @@ public record CategoryResponseDTO
     public CategoryDTO Category { init; get; }
     public List<CategoryDTO> ModifiedCategories { init; get; } = [];
 
-    public CategoryResponseDTO(
-        Category category,
-        CategoryLimit? limit,
-        List<Category> modifiedCategories,
-        List<CategoryLimit> modifiedLimits
-    )
+    public CategoryResponseDTO(UpdateCategoryResult result)
     {
-        Category = new CategoryDTO(category, limit is null ? [] : [limit]);
-        foreach (var modifiedCategory in modifiedCategories)
+        Category = new CategoryDTO(
+            result.PrimaryEntity.Category,
+            result.PrimaryEntity.CategoryLimits
+        );
+        foreach (var dependentCategory in result.DependentEntites)
         {
-            var modifiedLimit = modifiedLimits.Where(item =>
-                item.CategoryId == modifiedCategory.Id
+            ModifiedCategories.Add(
+                new CategoryDTO(dependentCategory.Category, dependentCategory.CategoryLimits)
             );
-            ModifiedCategories.Add(new CategoryDTO(modifiedCategory, [.. modifiedLimit]));
         }
     }
 }

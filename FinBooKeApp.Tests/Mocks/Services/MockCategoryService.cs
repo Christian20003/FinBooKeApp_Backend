@@ -15,50 +15,59 @@ public static class MockCategoryService
         return new Mock<ICategoryService>();
     }
 
-    public static CreateCategoryResult GetCreateCategoryResult()
+    public static UpdateCategoryResult GetCreateCategoryResult()
     {
-        return new CreateCategoryResult
+        return new UpdateCategoryResult
         {
-            CreatedCategory = new Category
+            PrimaryEntity = new CategorySummary
             {
-                Id = Guid.Parse("70b8c735-0f58-4bcd-9f21-ff704ff7a522"),
-                UserId = USER_ID,
-                Name = "TestCategory",
-                Color = "#ffffff",
-            },
-            CreatedLimit = new CategoryLimit
-            {
-                CategoryId = Guid.Parse("70b8c735-0f58-4bcd-9f21-ff704ff7a522"),
-                Amount = 500.0m,
-                Start = DateTime.UtcNow,
-                Period = TimePeriod.ONE_MONTH,
-            },
-            ModifiedCategories =
-            [
-                new Category
+                Category = new Category
                 {
-                    Id = Guid.Parse("0a68e580-898b-4740-b594-ccf112d19112"),
+                    Id = Guid.Parse("70b8c735-0f58-4bcd-9f21-ff704ff7a522"),
                     UserId = USER_ID,
-                    Name = "TestParentCategory",
-                    Color = "#000000",
+                    Name = "TestCategory",
+                    Color = "#ffffff",
                 },
-            ],
-            ModifiedCategoryLimits =
+                CategoryLimits =
+                [
+                    new CategoryLimit
+                    {
+                        CategoryId = Guid.Parse("70b8c735-0f58-4bcd-9f21-ff704ff7a522"),
+                        Amount = 500.0m,
+                        Start = DateTime.UtcNow,
+                        Period = TimePeriod.ONE_MONTH,
+                    },
+                ],
+            },
+            DependentEntites =
             [
-                new CategoryLimit
+                new CategorySummary
                 {
-                    CategoryId = Guid.Parse("0a68e580-898b-4740-b594-ccf112d19112"),
-                    Amount = 1000.0m,
-                    Start = DateTime.UtcNow,
-                    Period = TimePeriod.ONE_MONTH,
+                    Category = new Category
+                    {
+                        Id = Guid.Parse("0a68e580-898b-4740-b594-ccf112d19112"),
+                        UserId = USER_ID,
+                        Name = "TestParentCategory",
+                        Color = "#000000",
+                    },
+                    CategoryLimits =
+                    [
+                        new CategoryLimit
+                        {
+                            CategoryId = Guid.Parse("0a68e580-898b-4740-b594-ccf112d19112"),
+                            Amount = 1000.0m,
+                            Start = DateTime.UtcNow,
+                            Period = TimePeriod.ONE_MONTH,
+                        },
+                    ],
                 },
             ],
         };
     }
 
-    public static GetCategoryResult GetCategoryResult()
+    public static CategorySummary GetCategoryResult()
     {
-        return new GetCategoryResult
+        return new CategorySummary
         {
             Category = new Category
             {
@@ -67,40 +76,6 @@ public static class MockCategoryService
                 Name = "TestCategory",
                 Color = "#ffffff",
             },
-            CategoryLimit =
-            [
-                new CategoryLimit
-                {
-                    CategoryId = Guid.Parse("70b8c735-0f58-4bcd-9f21-ff704ff7a522"),
-                    Amount = 1000.0m,
-                    Start = DateTime.UtcNow,
-                    Period = TimePeriod.ONE_MONTH,
-                },
-            ],
-        };
-    }
-
-    public static GetCategoriesResult GetCategoriesResult()
-    {
-        return new GetCategoriesResult
-        {
-            Categories =
-            [
-                new Category
-                {
-                    Id = Guid.Parse("70b8c735-0f58-4bcd-9f21-ff704ff7a522"),
-                    UserId = Guid.Parse("7541438e-d201-4fa4-aed1-a8c253713e6e"),
-                    Name = "TestCategory1",
-                    Color = "#ffffff",
-                },
-                new Category
-                {
-                    Id = Guid.Parse("0a68e580-898b-4740-b594-ccf112d19112"),
-                    UserId = Guid.Parse("7541438e-d201-4fa4-aed1-a8c253713e6e"),
-                    Name = "TestCategory1",
-                    Color = "#ffffff",
-                },
-            ],
             CategoryLimits =
             [
                 new CategoryLimit
@@ -110,17 +85,54 @@ public static class MockCategoryService
                     Start = DateTime.UtcNow,
                     Period = TimePeriod.ONE_MONTH,
                 },
-                new CategoryLimit
-                {
-                    CategoryId = Guid.Parse("70b8c735-0f58-4bcd-9f21-ff704ff7a522"),
-                    Amount = 500.0m,
-                    Start = DateTime.UtcNow.AddMonths(-2),
-                    Period = TimePeriod.ONE_MONTH,
-                },
             ],
         };
     }
 
+    public static List<CategorySummary> GetCategoriesResult()
+    {
+        return
+        [
+            new CategorySummary
+            {
+                Category = new Category
+                {
+                    Id = Guid.Parse("70b8c735-0f58-4bcd-9f21-ff704ff7a522"),
+                    UserId = Guid.Parse("7541438e-d201-4fa4-aed1-a8c253713e6e"),
+                    Name = "TestCategory1",
+                    Color = "#ffffff",
+                },
+                CategoryLimits =
+                [
+                    new CategoryLimit
+                    {
+                        CategoryId = Guid.Parse("70b8c735-0f58-4bcd-9f21-ff704ff7a522"),
+                        Amount = 1000.0m,
+                        Start = DateTime.UtcNow,
+                        Period = TimePeriod.ONE_MONTH,
+                    },
+                    new CategoryLimit
+                    {
+                        CategoryId = Guid.Parse("70b8c735-0f58-4bcd-9f21-ff704ff7a522"),
+                        Amount = 500.0m,
+                        Start = DateTime.UtcNow.AddMonths(-2),
+                        Period = TimePeriod.ONE_MONTH,
+                    },
+                ],
+            },
+            new CategorySummary
+            {
+                Category = new Category
+                {
+                    Id = Guid.Parse("0a68e580-898b-4740-b594-ccf112d19112"),
+                    UserId = Guid.Parse("7541438e-d201-4fa4-aed1-a8c253713e6e"),
+                    Name = "TestCategory1",
+                    Color = "#ffffff",
+                },
+            },
+        ];
+    }
+
     public static void SetReturnValueOfCreateCategoryAsync(
         Mock<ICategoryService> mock,
         ServiceResultCode code
@@ -132,12 +144,12 @@ public static class MockCategoryService
                     It.IsAny<CancellationToken>()
                 )
             )
-            .ReturnsAsync(new Result<CreateCategoryResult, ServiceResultCode>(code));
+            .ReturnsAsync(new Result<UpdateCategoryResult, ServiceResultCode>(code));
     }
 
     public static void SetReturnValueOfCreateCategoryAsync(
         Mock<ICategoryService> mock,
-        CreateCategoryResult categoryResult
+        UpdateCategoryResult categoryResult
     )
     {
         mock.Setup(obj =>
@@ -146,7 +158,7 @@ public static class MockCategoryService
                     It.IsAny<CancellationToken>()
                 )
             )
-            .ReturnsAsync(new Result<CreateCategoryResult, ServiceResultCode>(categoryResult));
+            .ReturnsAsync(new Result<UpdateCategoryResult, ServiceResultCode>(categoryResult));
     }
 
     public static void SetReturnValueOfGetCategoryAsync(
@@ -161,12 +173,12 @@ public static class MockCategoryService
                     It.IsAny<CancellationToken>()
                 )
             )
-            .ReturnsAsync(new Result<GetCategoryResult, ServiceResultCode>(code));
+            .ReturnsAsync(new Result<CategorySummary, ServiceResultCode>(code));
     }
 
     public static void SetReturnValueOfGetCategoryAsync(
         Mock<ICategoryService> mock,
-        GetCategoryResult categoryResult
+        CategorySummary categoryResult
     )
     {
         mock.Setup(obj =>
@@ -176,7 +188,7 @@ public static class MockCategoryService
                     It.IsAny<CancellationToken>()
                 )
             )
-            .ReturnsAsync(new Result<GetCategoryResult, ServiceResultCode>(categoryResult));
+            .ReturnsAsync(new Result<CategorySummary, ServiceResultCode>(categoryResult));
     }
 
     public static void SetReturnValueOfGetCategoriesAsync(
@@ -185,15 +197,15 @@ public static class MockCategoryService
     )
     {
         mock.Setup(obj => obj.GetCategoriesAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new Result<GetCategoriesResult, ServiceResultCode>(code));
+            .ReturnsAsync(new Result<List<CategorySummary>, ServiceResultCode>(code));
     }
 
     public static void SetReturnValueOfGetCategoriesAsync(
         Mock<ICategoryService> mock,
-        GetCategoriesResult result
+        List<CategorySummary> result
     )
     {
         mock.Setup(obj => obj.GetCategoriesAsync(It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new Result<GetCategoriesResult, ServiceResultCode>(result));
+            .ReturnsAsync(new Result<List<CategorySummary>, ServiceResultCode>(result));
     }
 }

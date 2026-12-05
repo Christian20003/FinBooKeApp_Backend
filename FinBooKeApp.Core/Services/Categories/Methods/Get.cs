@@ -6,7 +6,7 @@ namespace FinBooKeApp.Core.Services.Categories;
 
 public partial class CategoryService : ICategoryService
 {
-    public async Task<Result<GetCategoryResult, ServiceResultCode>> GetCategoryAsync(
+    public async Task<Result<CategorySummary, ServiceResultCode>> GetCategoryAsync(
         Guid id,
         Guid userId,
         CancellationToken cancellationToken
@@ -17,17 +17,17 @@ public partial class CategoryService : ICategoryService
         if (category == null)
         {
             LogGetCategoryFailure(userId, id, ServiceResultCode.CATEGORY_DOES_NOT_EXIST);
-            return new Result<GetCategoryResult, ServiceResultCode>(
+            return new Result<CategorySummary, ServiceResultCode>(
                 ServiceResultCode.CATEGORY_DOES_NOT_EXIST
             );
         }
         var limits = await _categoryLimitCollection.SelectByCategoryId(id, cancellationToken);
-        var result = new GetCategoryResult { Category = category, CategoryLimit = limits };
+        var result = new CategorySummary { Category = category, CategoryLimits = limits };
         LogGetCategorySuccess(userId, id);
-        return new Result<GetCategoryResult, ServiceResultCode>(result);
+        return new Result<CategorySummary, ServiceResultCode>(result);
     }
 
-    public async Task<Result<GetCategoriesResult, ServiceResultCode>> GetCategoriesAsync(
+    public async Task<Result<List<CategorySummary>, ServiceResultCode>> GetCategoriesAsync(
         Guid userId,
         CancellationToken cancellationToken
     )
@@ -36,9 +36,9 @@ public partial class CategoryService : ICategoryService
         var categories = await _categoryCollection.SelectAsync(userId, cancellationToken);
         var ids = categories.Select(category => category.Id).ToList();
         var limits = await _categoryLimitCollection.SelectByCategoryId(ids, cancellationToken);
-        var result = new GetCategoriesResult { Categories = categories, CategoryLimits = limits };
+        var result = GetCategorySummaries(categories, limits);
         LogGetCategoriesSuccess(userId);
-        return new Result<GetCategoriesResult, ServiceResultCode>(result);
+        return new Result<List<CategorySummary>, ServiceResultCode>(result);
     }
 
     private async Task<(List<Category>, List<CategoryLimit>)> LoadDataAsync(
@@ -109,6 +109,34 @@ public partial class CategoryService : ICategoryService
         );
         if (limit != null)
             limits.Add(limit);
+    }
+
+    private static List<CategorySummary> GetCategorySummaries(
+        List<Category> categories,
+        List<CategoryLimit> limits
+    )
+    {
+        var result = new List<CategorySummary>();
+        foreach (var category in categories)
+        {
+            var summary = GetCategorySummary(category, limits);
+            result.Add(summary);
+        }
+        return result;
+    }
+
+    private static CategorySummary GetCategorySummary(Category category, List<CategoryLimit> limits)
+    {
+        return new CategorySummary
+        {
+            Category = category,
+            CategoryLimits =
+            [
+                .. limits
+                    .Where(limit => limit.CategoryId == category.Id)
+                    .OrderByDescending(limit => limit.Start),
+            ],
+        };
     }
 
     private static int GetLimitPeriodValue(TimePeriod period)
