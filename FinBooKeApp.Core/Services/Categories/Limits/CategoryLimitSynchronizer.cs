@@ -1,3 +1,4 @@
+using FinBooKeApp.Core.Services.Categories.Builder;
 using FinBooKeApp.Data.Models;
 
 namespace FinBooKeApp.Core.Services.Categories.Limits;
@@ -60,13 +61,12 @@ public static class CategoryLimitSynchronizer
         {
             return UpdateCategoryLimit(state!, update);
         }
-        return new CategoryLimit
-        {
-            CategoryId = update.CategoryId,
-            Amount = update.Amount!.Value,
-            Start = update.StartDate!.Value,
-            Period = update.TimePeriod!.Value,
-        };
+        var builder = new CategoryLimitBuilder(update.CategoryId);
+        builder
+            .SetAmount(update.Amount!.Value)
+            .SetTimePeriod(update.TimePeriod!.Value)
+            .SetStartDate(update.StartDate!.Value);
+        return builder.CategoryLimit;
     }
 
     private static CategoryLimit UpdateCategoryLimit(
@@ -74,32 +74,22 @@ public static class CategoryLimitSynchronizer
         CategoryLimitUpdate update
     )
     {
-        var newState = new CategoryLimit
-        {
-            Id = state.Id,
-            CategoryId = state.CategoryId,
-            Amount = state.Amount,
-            Start = state.Start,
-            Period = state.Period,
-            CreatedAt = state.CreatedAt,
-            ModifiedAt = state.ModifiedAt,
-            DeactivatedAt = state.DeactivatedAt,
-        };
+        var builder = new CategoryLimitBuilder(state);
         var activeNewState = IsCategoryLimitActive(update);
         var now = DateTime.UtcNow;
         if (!activeNewState)
         {
-            newState.DeactivatedAt = now;
+            builder.SetDeactivatedAt(now);
         }
         else
         {
-            newState.Amount = update.Amount!.Value;
-            newState.Start = update.StartDate!.Value;
-            newState.Period = update.TimePeriod!.Value;
-            newState.DeactivatedAt = null;
+            builder
+                .SetAmount(update.Amount!.Value)
+                .SetTimePeriod(update.TimePeriod!.Value)
+                .SetStartDate(update.StartDate!.Value)
+                .SetDeactivatedAt(null);
         }
-        newState.ModifiedAt = now;
-        return newState;
+        return builder.CategoryLimit;
     }
 
     private static bool HasCategoryLimitChanged(CategoryLimit? state, CategoryLimitUpdate update)
