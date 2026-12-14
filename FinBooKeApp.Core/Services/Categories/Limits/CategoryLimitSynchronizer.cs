@@ -6,8 +6,7 @@ public static class CategoryLimitSynchronizer
 {
     public static (List<CategoryLimit> Updates, List<CategoryLimit> Inserts) Synchronize(
         List<CategoryLimit> limits,
-        CategoryLimitUpdate update,
-        bool syncParents = true
+        CategoryLimitUpdate update
     )
     {
         var updates = new List<CategoryLimit>();
@@ -21,14 +20,12 @@ public static class CategoryLimitSynchronizer
             inserts.Add(mainLimitUpdate);
         else
             updates.Add(mainLimitUpdate);
-        if (!syncParents)
-            return (updates, inserts);
 
         var monthlyChange = CalculateMonthlyAmountChange(
-            mainLimit?.Amount,
-            update.Amount,
-            mainLimit?.Period,
-            update.TimePeriod
+            mainLimit?.Amount ?? 0m,
+            update.Amount ?? 0m,
+            mainLimit?.Period ?? TimePeriod.ONE_MONTH,
+            update.TimePeriod ?? TimePeriod.ONE_MONTH
         );
         foreach (var limit in limits)
         {
@@ -162,22 +159,14 @@ public static class CategoryLimitSynchronizer
     }
 
     private static decimal CalculateMonthlyAmountChange(
-        decimal? oldAmount,
-        decimal? newAmount,
-        TimePeriod? oldTimePeriod,
-        TimePeriod? newTimePeriod
+        decimal oldAmount,
+        decimal newAmount,
+        TimePeriod oldTimePeriod,
+        TimePeriod newTimePeriod
     )
     {
-        var oldStateIsNull = oldAmount == null || oldTimePeriod == null;
-        var newStateIsNull = newAmount == null || newTimePeriod == null;
-        if (oldStateIsNull && newStateIsNull)
-            return 0m;
-        if (oldStateIsNull)
-            return newAmount!.Value / GetLimitPeriodValue(newTimePeriod!.Value);
-        if (newStateIsNull)
-            return -(oldAmount!.Value / GetLimitPeriodValue(oldTimePeriod!.Value));
-        var oldAmountMonthly = oldAmount!.Value / GetLimitPeriodValue(oldTimePeriod!.Value);
-        var newAmountMonthly = newAmount!.Value / GetLimitPeriodValue(newTimePeriod!.Value);
+        var oldAmountMonthly = oldAmount / GetLimitPeriodValue(oldTimePeriod);
+        var newAmountMonthly = newAmount / GetLimitPeriodValue(newTimePeriod);
         return Math.Ceiling((newAmountMonthly - oldAmountMonthly) * 100) / 100;
     }
 

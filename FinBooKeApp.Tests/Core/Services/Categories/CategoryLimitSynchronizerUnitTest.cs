@@ -217,34 +217,10 @@ public class CategoryLimitSynchronizerUnitTest
     }
 
     [Fact]
-    public void Synchronize_WhenSyncParentsIsFalse_UpdateOnlyMainCategoryLimit()
-    {
-        var mainLimit = InMemoryCollection.CreateCategoryLimit();
-        var depLimit = InMemoryCollection.CreateCategoryLimit();
-        depLimit.CategoryId = Guid.NewGuid();
-        _limits.Add(mainLimit);
-        _limits.Add(depLimit);
-        var update = new CategoryLimitUpdate
-        {
-            CategoryId = mainLimit.CategoryId,
-            Amount = 200m,
-            StartDate = mainLimit.Start,
-            TimePeriod = mainLimit.Period,
-        };
-
-        var (updates, _) = CategoryLimitSynchronizer.Synchronize(_limits, update, false);
-
-        Assert.Single(updates);
-    }
-
-    [Fact]
     public void Synchronize_WhenCategoryLimitUpdateIsIdentical_KeepResultListsEmpty()
     {
         var mainLimit = InMemoryCollection.CreateCategoryLimit();
-        var depLimit = InMemoryCollection.CreateCategoryLimit();
-        depLimit.CategoryId = Guid.NewGuid();
         _limits.Add(mainLimit);
-        //_limits.Add(depLimit);
         var update = new CategoryLimitUpdate
         {
             CategoryId = mainLimit.CategoryId,
@@ -253,7 +229,7 @@ public class CategoryLimitSynchronizerUnitTest
             TimePeriod = mainLimit.Period,
         };
 
-        var (updates, inserts) = CategoryLimitSynchronizer.Synchronize(_limits, update, false);
+        var (updates, inserts) = CategoryLimitSynchronizer.Synchronize(_limits, update);
 
         Assert.Empty(updates);
         Assert.Empty(inserts);
