@@ -20,6 +20,7 @@ public class CategoryLimit
     public DateTime Start { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime ModifiedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? DeactivatedAt { get; set; } = null;
 }
 
 public enum TimePeriod
