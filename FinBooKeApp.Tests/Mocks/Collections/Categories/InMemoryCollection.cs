@@ -87,4 +87,15 @@ public class InMemoryCollection
     {
         return Categories.First(item => item.Id == categoryId);
     }
+
+    public static CategoryLimit CreateCategoryLimit()
+    {
+        return new CategoryLimit
+        {
+            CategoryId = Guid.Parse("8b3532cc-0157-46ce-9b8f-f7bdba257fc6"),
+            Amount = 100.0m,
+            Start = DateTime.UtcNow,
+            Period = TimePeriod.ONE_MONTH,
+        };
+    }
 }
