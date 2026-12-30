@@ -22,7 +22,7 @@ public static class CategoryLimitSynchronizer
         else
             updates.Add(mainLimitUpdate);
 
-        var monthlyChange = CalculateMonthlyAmountChange(
+        var monthlyChange = CategoryLimitCalculator.CalculateMonthlyAmountChange(
             mainLimit?.Amount ?? 0m,
             update.Amount ?? 0m,
             mainLimit?.Period ?? TimePeriod.ONE_MONTH,
@@ -35,7 +35,11 @@ public static class CategoryLimitSynchronizer
             var parentUpdate = new CategoryLimitUpdate
             {
                 CategoryId = limit.CategoryId,
-                Amount = CalculateNewAmount(limit.Amount, monthlyChange, limit.Period),
+                Amount = CategoryLimitCalculator.CalculateNewAmount(
+                    limit.Amount,
+                    monthlyChange,
+                    limit.Period
+                ),
                 StartDate = limit.Start,
                 TimePeriod = limit.Period,
             };
@@ -124,49 +128,7 @@ public static class CategoryLimitSynchronizer
         if (limit == null)
             return true;
         var now = DateTime.UtcNow;
-        var period = GetLimitPeriodValue(limit.Period);
+        var period = CategoryLimitCalculator.GetLimitPeriodValue(limit.Period);
         return limit.Start.AddMonths(period) < now;
-    }
-
-    private static int GetLimitPeriodValue(TimePeriod period)
-    {
-        return period switch
-        {
-            TimePeriod.ONE_MONTH => 1,
-            TimePeriod.TWO_MONTHS => 2,
-            TimePeriod.THREE_MONTHS => 3,
-            TimePeriod.FOUR_MONTHS => 4,
-            TimePeriod.FIVE_MONTHS => 5,
-            TimePeriod.SIX_MONTHS => 6,
-            TimePeriod.SEVEN_MONTHS => 7,
-            TimePeriod.EIGHT_MONTHS => 8,
-            TimePeriod.NINE_MONTHS => 9,
-            TimePeriod.TEN_MONTHS => 10,
-            TimePeriod.ELEVEN_MONTHS => 11,
-            TimePeriod.TWELVE_MONTHS => 12,
-            _ => 0,
-        };
-    }
-
-    private static decimal CalculateMonthlyAmountChange(
-        decimal oldAmount,
-        decimal newAmount,
-        TimePeriod oldTimePeriod,
-        TimePeriod newTimePeriod
-    )
-    {
-        var oldAmountMonthly = oldAmount / GetLimitPeriodValue(oldTimePeriod);
-        var newAmountMonthly = newAmount / GetLimitPeriodValue(newTimePeriod);
-        return Math.Ceiling((newAmountMonthly - oldAmountMonthly) * 100) / 100;
-    }
-
-    private static decimal CalculateNewAmount(
-        decimal amount,
-        decimal monthlyChange,
-        TimePeriod timePeriod
-    )
-    {
-        var actualChange = monthlyChange * GetLimitPeriodValue(timePeriod);
-        return Math.Ceiling((amount + actualChange) * 100) / 100;
     }
 }
