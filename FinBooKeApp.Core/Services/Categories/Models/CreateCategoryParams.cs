@@ -12,4 +12,5 @@ public record CreateCategoryParams
     public decimal? LimitAmount { get; init; } = null;
     public DateTime? LimitStartDate { get; init; } = null;
     public TimePeriod? LimitTimePeriod { get; init; } = null;
+    public bool SynchronizeParents { get; init; } = true;
 }

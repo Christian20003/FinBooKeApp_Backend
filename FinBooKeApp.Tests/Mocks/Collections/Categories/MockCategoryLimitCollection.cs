@@ -12,14 +12,17 @@ public static class MockCategoryLimitCollection
 
         mock.Setup(obj =>
                 obj.SelectCurrentLimitByCategoryIdAsync(
-                    It.IsAny<Guid>(),
+                    It.IsAny<List<Guid>>(),
                     It.IsAny<CancellationToken>()
                 )
             )
             .ReturnsAsync(
-                (Guid id, CancellationToken cancellationToken) =>
+                (List<Guid> ids, CancellationToken cancellationToken) =>
                 {
-                    return collection.CategoryLimits.FirstOrDefault(item => item.CategoryId == id);
+                    return
+                    [
+                        .. collection.CategoryLimits.Where(item => ids.Contains(item.CategoryId)),
+                    ];
                 }
             );
 

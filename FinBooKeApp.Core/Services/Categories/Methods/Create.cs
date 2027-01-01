@@ -1,4 +1,5 @@
 using FinBooKeApp.Core.Services.Categories.Models;
+using FinBooKeApp.Core.Services.Categories.State;
 using FinBooKeApp.Core.Shared.Result;
 using FinBooKeApp.Data.Models;
 
@@ -12,13 +13,9 @@ public partial class CategoryService : ICategoryService
     )
     {
         LogCreateCategory(parameters.UserId, parameters.Name);
-        var (categories, limits) = await LoadDataAsync(parameters, cancellationToken);
-        var validation = await ValidateCreateCategoryAsync(
-            parameters,
-            categories,
-            limits,
-            cancellationToken
-        );
+        var (categories, limits) = await LoadDataAsync(parameters.UserId, cancellationToken);
+        var state = new CategoryState(categories, limits);
+        var validation = ValidateCreateCategory(parameters, state);
         if (validation != ServiceResultCode.OK)
         {
             LogCreateCategoryFailure(parameters.UserId, parameters.Name, validation);

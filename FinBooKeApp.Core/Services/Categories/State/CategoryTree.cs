@@ -14,7 +14,7 @@ public record CategoryTreeNode
 
 public class CategoryTree
 {
-    private readonly List<CategoryTreeNode> _roots = [];
+    private readonly Dictionary<Guid, CategoryTreeNode> _nodes = [];
 
     public CategoryTree(List<Category> categories, List<CategoryLimit> limits)
     {
@@ -24,11 +24,34 @@ public class CategoryTree
             if (hasParent)
                 continue;
             var root = SetNode(category, null, categories, limits);
-            _roots.Add(root);
         }
     }
 
-    private static CategoryTreeNode SetNode(
+    public List<decimal> AvailableNormalizedLimits(Guid start)
+    {
+        var result = new List<decimal>();
+        var node = _nodes[start];
+        while (node != null)
+        {
+            var availableAmount = node.NormalizedLimitAmount - node.NormalizedChildrenLimitAmount;
+            if (availableAmount != null)
+                result.Add(availableAmount.Value);
+            node = node.Parent;
+        }
+        return result;
+    }
+
+    public bool ExistCycle(Guid start, List<Guid> ends)
+    {
+        if (ends.Contains(start))
+            return true;
+        var node = _nodes[start];
+        if (node.Parent == null)
+            return true;
+        return ExistCycle(node.Parent.CategoryId, ends);
+    }
+
+    private CategoryTreeNode SetNode(
         Category category,
         CategoryTreeNode? parentNode,
         List<Category> categories,
@@ -53,6 +76,7 @@ public class CategoryTree
             var childNode = SetNode(child, node, categories, limits);
             node.Children.Add(childNode);
         }
+        _nodes.Add(node.CategoryId, node);
         return node;
     }
 }

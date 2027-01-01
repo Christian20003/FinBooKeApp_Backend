@@ -1,4 +1,6 @@
+using FinBooKeApp.Core.Services.Categories.Limits;
 using FinBooKeApp.Core.Services.Categories.Models;
+using FinBooKeApp.Core.Services.Categories.State;
 using FinBooKeApp.Data.Models;
 
 namespace FinBooKeApp.Core.Services.Categories;
@@ -12,109 +14,79 @@ public partial class CategoryService : ICategoryService
         return limit.Start.AddMonths(period) < now;
     }
 
-    private async Task<ServiceResultCode> ValidateCreateCategoryAsync(
-        CreateCategoryParams param,
-        List<Category> categories,
-        List<CategoryLimit> limits,
-        CancellationToken cancellationToken
+    private static ServiceResultCode ValidateCreateCategory(
+        CreateCategoryParams parameters,
+        CategoryState state
     )
     {
-        if (DoesCategoryExist(param.Name, categories))
+        var existName = state.ExistCategoryName(parameters.Name);
+        if (existName)
             return ServiceResultCode.CATEGORY_ALREADY_EXIST;
-        var result = IsParentValid(param.ParentId, categories);
+        var result = ValidateCategoryDependencies(
+            parameters.ParentId,
+            parameters.ChildrenIds,
+            state
+        );
         if (result != ServiceResultCode.OK)
             return result;
-        result = AreChildrenValid(param.ChildrenIds, categories);
-        if (result != ServiceResultCode.OK)
-            return result;
-        result = IsLimitAmountValid(param.LimitAmount, param.ChildrenIds, limits);
-        if (result != ServiceResultCode.OK)
-            return result;
-        return await ExistCycle(param.ParentId, param.ChildrenIds, param.UserId, cancellationToken);
+        if (parameters.LimitAmount == null || parameters.LimitTimePeriod == null)
+            return ServiceResultCode.OK;
+        return ValidateCategoryLimit(
+            parameters.ParentId,
+            parameters.ChildrenIds,
+            parameters.LimitAmount.Value,
+            parameters.LimitTimePeriod.Value,
+            parameters.SynchronizeParents,
+            state
+        );
     }
 
-    private async Task<ServiceResultCode> ExistCycle(
+    private static ServiceResultCode ValidateCategoryDependencies(
         Guid? parentId,
         List<Guid>? childrenIds,
-        Guid userId,
-        CancellationToken cancellationToken
+        CategoryState state
     )
     {
+        var existParent = state.ExistCategory(parentId);
+        if (!existParent && parentId != null)
+            return ServiceResultCode.PARENT_CATEGORY_DOES_NOT_EXIST;
+        var existDuplicateChildId = ExistDuplicateId(childrenIds ?? []);
+        if (existDuplicateChildId)
+            return ServiceResultCode.DUPLICATE_CHILD_ID;
+        var existChildren = childrenIds?.All(childId => state.ExistCategory(childId)) ?? false;
+        if (!existChildren && childrenIds != null)
+            return ServiceResultCode.CHILD_CATEGORY_DOES_NOT_EXIST;
         if (parentId == null || childrenIds == null)
             return ServiceResultCode.OK;
-        while (true)
-        {
-            if (childrenIds.Contains(parentId.Value))
-                return ServiceResultCode.INVALID_CATEGORY_DEPENDENCY;
-            var category = await _categoryCollection.SelectParentAsync(
-                parentId.Value,
-                userId,
-                cancellationToken
-            );
-            if (category is null)
-                return ServiceResultCode.OK;
-            parentId = category.Id;
-        }
-    }
-
-    private static ServiceResultCode IsParentValid(Guid? parentId, List<Category> categories)
-    {
-        if (parentId == null)
-            return ServiceResultCode.OK;
-        if (DoesCategoryExist(parentId.Value, categories))
-            return ServiceResultCode.OK;
-        return ServiceResultCode.PARENT_CATEGORY_DOES_NOT_EXIST;
-    }
-
-    private static ServiceResultCode AreChildrenValid(
-        List<Guid>? childrenIds,
-        List<Category> categories
-    )
-    {
-        if (childrenIds == null)
-            return ServiceResultCode.OK;
-        if (ExistDuplicateId(childrenIds))
-            return ServiceResultCode.DUPLICATE_CHILD_ID;
-        foreach (var childId in childrenIds)
-        {
-            if (!DoesCategoryExist(childId, categories))
-                return ServiceResultCode.CHILD_CATEGORY_DOES_NOT_EXIST;
-        }
+        var existCycle = state.CategoryTree.ExistCycle(parentId.Value, childrenIds);
+        if (existCycle)
+            return ServiceResultCode.INVALID_CATEGORY_DEPENDENCY;
         return ServiceResultCode.OK;
     }
 
-    private static ServiceResultCode IsLimitAmountValid(
-        decimal? limitAmount,
+    private static ServiceResultCode ValidateCategoryLimit(
+        Guid? parentId,
         List<Guid>? childrenIds,
-        List<CategoryLimit> limits
+        decimal limitAmount,
+        TimePeriod limitTimePeriod,
+        bool synchronize,
+        CategoryState state
     )
     {
-        if (limitAmount == null || childrenIds == null)
+        var normalizedLimit = CategoryLimitCalculator.NormalizeAmountValue(
+            limitAmount,
+            limitTimePeriod
+        );
+        var normalizedChildLimit = state.NormalizedLimitSum(childrenIds ?? []);
+        if (normalizedLimit < normalizedChildLimit)
+            return ServiceResultCode.INVALID_CATEGORY_LIMIT;
+        if (parentId == null || synchronize)
             return ServiceResultCode.OK;
-        var childrenLimits = limits.Where(limit => childrenIds.Contains(limit.CategoryId)).ToList();
-        if (IsLimitAmountValid(limitAmount.Value, childrenLimits))
-            return ServiceResultCode.OK;
-        return ServiceResultCode.INVALID_CATEGORY_LIMIT;
-    }
-
-    private static bool IsLimitAmountValid(decimal parentLimit, List<CategoryLimit> childrenLimits)
-    {
-        var totalLimit = 0.0m;
-        foreach (var childLimit in childrenLimits)
-        {
-            totalLimit += childLimit.Amount;
-        }
-        return totalLimit <= parentLimit;
-    }
-
-    private static bool DoesCategoryExist(string name, List<Category> categories)
-    {
-        return categories.Any(category => category.Name == name);
-    }
-
-    private static bool DoesCategoryExist(Guid id, List<Category> categories)
-    {
-        return categories.Any(category => category.Id == id);
+        var availableLimits = state.CategoryTree.AvailableNormalizedLimits(parentId.Value);
+        var isLimitAvailable = availableLimits.All(limit => limit >= normalizedLimit);
+        if (!isLimitAvailable)
+            return ServiceResultCode.INVALID_CATEGORY_LIMIT;
+        return ServiceResultCode.OK;
     }
 
     private static bool ExistDuplicateId(List<Guid> ids)

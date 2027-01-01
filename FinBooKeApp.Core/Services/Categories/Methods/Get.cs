@@ -33,82 +33,24 @@ public partial class CategoryService : ICategoryService
     )
     {
         LogGetCategories(userId);
-        var categories = await _categoryCollection.SelectAsync(userId, cancellationToken);
-        var ids = categories.Select(category => category.Id).ToList();
-        var limits = await _categoryLimitCollection.SelectByCategoryId(ids, cancellationToken);
+        var (categories, limits) = await LoadDataAsync(userId, cancellationToken);
         var result = GetCategorySummaries(categories, limits);
         LogGetCategoriesSuccess(userId);
         return new Result<List<CategorySummary>, ServiceResultCode>(result);
     }
 
     private async Task<(List<Category>, List<CategoryLimit>)> LoadDataAsync(
-        CreateCategoryParams param,
-        CancellationToken cancellationToken
-    )
-    {
-        var categories = new List<Category>();
-        var limits = new List<CategoryLimit>();
-        var ids = param.ChildrenIds ?? [];
-        if (param.ParentId != null)
-            ids.Add(param.ParentId.Value);
-        await LoadCategoryAsync(param.Name, param.UserId, categories, cancellationToken);
-        foreach (var categoryId in ids)
-        {
-            await LoadCategoryAsync(categoryId, param.UserId, categories, cancellationToken);
-            await LoadParentCategoryAsync(categoryId, param.UserId, categories, cancellationToken);
-            await LoadCategoryLimitAsync(categoryId, limits, cancellationToken);
-        }
-        return (categories, limits);
-    }
-
-    private async Task LoadCategoryAsync(
-        Guid id,
         Guid userId,
-        List<Category> categories,
         CancellationToken cancellationToken
     )
     {
-        var category = await _categoryCollection.SelectAsync(id, userId, cancellationToken);
-        if (category != null)
-            categories.Add(category);
-    }
-
-    private async Task LoadCategoryAsync(
-        string name,
-        Guid userId,
-        List<Category> categories,
-        CancellationToken cancellationToken
-    )
-    {
-        var category = await _categoryCollection.SelectAsync(name, userId, cancellationToken);
-        if (category != null)
-            categories.Add(category);
-    }
-
-    private async Task LoadParentCategoryAsync(
-        Guid id,
-        Guid userId,
-        List<Category> categories,
-        CancellationToken cancellationToken
-    )
-    {
-        var category = await _categoryCollection.SelectParentAsync(id, userId, cancellationToken);
-        if (category != null)
-            categories.Add(category);
-    }
-
-    private async Task LoadCategoryLimitAsync(
-        Guid categoryId,
-        List<CategoryLimit> limits,
-        CancellationToken cancellationToken
-    )
-    {
-        var limit = await _categoryLimitCollection.SelectCurrentLimitByCategoryIdAsync(
-            categoryId,
+        var categories = await _categoryCollection.SelectAsync(userId, cancellationToken);
+        var ids = categories.Select(category => category.Id).ToList();
+        var limits = await _categoryLimitCollection.SelectCurrentLimitByCategoryIdAsync(
+            ids,
             cancellationToken
         );
-        if (limit != null)
-            limits.Add(limit);
+        return (categories, limits);
     }
 
     private static List<CategorySummary> GetCategorySummaries(

@@ -13,29 +13,30 @@ public class InMemoryCollection
 
     public InMemoryCollection()
     {
-        var ids = new List<Guid>();
-        for (var i = 0; i < 5; i++)
-            ids.Add(Guid.NewGuid());
         Categories =
         [
             new()
             {
-                Id = ids.ElementAt(0),
+                Id = Guid.Parse("43137093-2985-4ebe-9366-2bb1f1a6b147"),
                 UserId = UserId,
                 Name = "TestCategory",
                 Color = "#ffffff",
-                Children = [ids.ElementAt(1), ids.ElementAt(2)],
+                Children =
+                [
+                    Guid.Parse("ddbf8c12-54a4-42aa-9f14-870c692c2791"),
+                    Guid.Parse("76391eaf-e639-4f74-bf27-54096023084a"),
+                ],
             },
             new()
             {
-                Id = ids.ElementAt(1),
+                Id = Guid.Parse("ddbf8c12-54a4-42aa-9f14-870c692c2791"),
                 UserId = UserId,
                 Name = "TestSubCategory1",
                 Color = "#000000",
             },
             new()
             {
-                Id = ids.ElementAt(2),
+                Id = Guid.Parse("76391eaf-e639-4f74-bf27-54096023084a"),
                 UserId = UserId,
                 Name = "TestSubCategory2",
                 Color = "#aaaaaa",
@@ -46,21 +47,21 @@ public class InMemoryCollection
         [
             new()
             {
-                CategoryId = ids.ElementAt(0),
+                CategoryId = Guid.Parse("43137093-2985-4ebe-9366-2bb1f1a6b147"),
                 Amount = 500.0m,
                 Start = DateTime.UtcNow,
                 Period = TimePeriod.ONE_MONTH,
             },
             new()
             {
-                CategoryId = ids.ElementAt(1),
+                CategoryId = Guid.Parse("ddbf8c12-54a4-42aa-9f14-870c692c2791"),
                 Amount = 200.0m,
                 Start = DateTime.UtcNow.AddDays(-10),
                 Period = TimePeriod.THREE_MONTHS,
             },
             new()
             {
-                CategoryId = ids.ElementAt(2),
+                CategoryId = Guid.Parse("76391eaf-e639-4f74-bf27-54096023084a"),
                 Amount = 100.0m,
                 Start = DateTime.UtcNow.AddDays(-2),
                 Period = TimePeriod.FOUR_MONTHS,

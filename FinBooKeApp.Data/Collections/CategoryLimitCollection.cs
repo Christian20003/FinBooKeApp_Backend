@@ -31,16 +31,17 @@ public class CategoryLimitCollection(DataDbContext context) : ICategoryLimitColl
             .ToListAsync(cancellationToken);
     }
 
-    public async Task<CategoryLimit?> SelectCurrentLimitByCategoryIdAsync(
-        Guid categoryId,
+    public async Task<List<CategoryLimit>> SelectCurrentLimitByCategoryIdAsync(
+        List<Guid> categoryIds,
         CancellationToken cancellationToken
     )
     {
         return await _context
             .CategoryLimits.AsNoTracking()
-            .OrderByDescending(limit => limit.CreatedAt)
-            .Where(limit => limit.CategoryId == categoryId)
-            .FirstOrDefaultAsync(cancellationToken);
+            .GroupBy(limit => limit.CategoryId)
+            .Select(g => g.OrderByDescending(limit => limit.CreatedAt).First())
+            .Where(limit => categoryIds.Contains(limit.CategoryId))
+            .ToListAsync(cancellationToken);
     }
 
     public void Update(CategoryLimit limit)

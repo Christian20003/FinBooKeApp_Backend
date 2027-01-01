@@ -12,8 +12,8 @@ public interface ICategoryLimitCollection
         List<Guid> categoryIds,
         CancellationToken cancellationToken
     );
-    public Task<CategoryLimit?> SelectCurrentLimitByCategoryIdAsync(
-        Guid categoryId,
+    public Task<List<CategoryLimit>> SelectCurrentLimitByCategoryIdAsync(
+        List<Guid> categoryIds,
         CancellationToken cancellationToken
     );
     public void Update(CategoryLimit limit);

@@ -128,6 +128,7 @@ public class CategoryServiceUnitTest
             Color = "#ffdd33",
             ChildrenIds = [child.Id],
             LimitAmount = childLimit.Amount - 5.0m,
+            LimitTimePeriod = childLimit.Period,
         };
 
         var result = await _service.CreateCategoryAsync(param, new CancellationToken());
